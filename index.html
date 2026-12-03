@@ -462,7 +462,7 @@
   }
   .settings-grid input{max-width:120px;min-height:44px;text-align:right;}
 
-  /* ⚙️ 상점 메뉴·코인 개수 설정 — 엄마 모드(0203)에서 눈에 띄는 버튼으로 */
+  /* ⚙️ 상점 메뉴·코인 개수 설정 — 엄마 모드에서 눈에 띄는 버튼으로 */
   #shopManage{margin-top:14px;}
   #shopManage > summary{
     display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
@@ -1921,7 +1921,7 @@
       <p class="lock-msg" id="lockMsg" role="status"></p>
       <label class="lock-keep" id="lockKeepWrap"><input type="checkbox" id="lockKeep"><span>이 기기 잠금 해제 유지</span></label>
       <button class="lock-go" type="submit" id="lockGo">열기</button>
-      <p class="lock-hint" id="lockHint">기본 비밀번호는 0203이에요 · 연 뒤에 바꿀 수 있어요</p>
+      <p class="lock-hint" id="lockHint">비밀번호는 가족만 알고 있어요 · 연 뒤에 바꿀 수 있어요</p>
     </form>
   </div>
 </div>
@@ -1941,8 +1941,8 @@ window.__ART__ = {
 
   /* ═══════════ 엄마 전용 잠금 (코인·보상 메뉴는 엄마만) ═══════════ */
   var LOCK_KEEP_KEY = 'familyDashboard.lockKeep.v1';   // 이 기기만: 열어 둔 채로 쓰기
-  var LOCK_DEFAULT_PIN = '0203';
-  /* 4자리 비밀번호를 그대로 저장하지 않고 짧은 해시로만 남긴다 */
+  /* 4자리 비밀번호를 그대로 저장하지 않고 짧은 해시로만 남긴다.
+     기본 비밀번호도 화면·소스에 숫자로 남기지 않도록 해시값만 둔다. */
   function pinHash(pin) {
     var s = 'fam-coin-lock:' + String(pin);
     var h1 = 0x811c9dc5, h2 = 0x1000193;
@@ -1953,7 +1953,7 @@ window.__ART__ = {
     }
     return ('0000000' + h1.toString(16)).slice(-8) + ('0000000' + h2.toString(16)).slice(-8);
   }
-  var LOCK_DEFAULT_HASH = pinHash(LOCK_DEFAULT_PIN);
+  var LOCK_DEFAULT_HASH = '5da06020f84c4800';   // 기본 비밀번호의 해시 (숫자는 코드에 남기지 않는다)
   var momOpen = false;        // 이 화면에서 엄마 모드가 열렸는지 (기본은 잠김)
   var lockMode = 'unlock';    // 'unlock' | 'change'
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
@@ -1980,7 +1980,7 @@ window.__ART__ = {
 
   /* 📚 은우 주말 숙제 (토·일 통합) — 독서록·일기 둘 다 하면 +1코인, 그 주말(토요일 키)에 1번
      · 토요일에 체크한 상태가 일요일에 그대로 이어진다 (같은 토요일 키에 저장)
-     · 엄마 모드(0203) 잠금과 상관없이 은우가 직접 체크한다 */
+     · 엄마 모드 잠금과 상관없이 은우가 직접 체크한다 */
   var WEEKEND_KID = 'eunwoo';
   var WEEKEND_ITEMS = [
     { key: 'book', emoji: '📖', label: '독서록' },
@@ -2016,7 +2016,7 @@ window.__ART__ = {
   function coinEmoji(kid) { return COIN_META[kid] ? COIN_META[kid].emoji : '🙂'; }
 
   /* 👕 빨래 개기 — 은우·다윤이 직접 누르는 하루 1번 코인 미션
-     · 엄마 모드(0203)가 잠겨 있어도 아이들이 누를 수 있다
+     · 엄마 모드가 잠겨 있어도 아이들이 누를 수 있다
      · 하루에 딱 1개만 적립되고, 다시 누르면 그 1개만 회수된다 (무한 적립 없음)
      · 소민(아빠)은 빨래 개기 대상이 아니다 */
   var LAUNDRY_KIDS = ['eunwoo', 'dayun'];
@@ -2071,7 +2071,7 @@ window.__ART__ = {
   ];
 
   /* 🦎 오늘 밥 준 사람 (+1코인) — 밥 준 사람이 자기 이름을 직접 누른다
-     · 엄마 모드(0203) 잠금과 무관하게 아빠·은우·다윤 누구나 누를 수 있다 (빨래 개기·받아쓰기·주말 숙제와 같음)
+     · 엄마 모드 잠금과 무관하게 아빠·은우·다윤 누구나 누를 수 있다 (빨래 개기·받아쓰기·주말 숙제와 같음)
      · 사람마다 따로 체크 — 한 사람을 눌러도 다른 사람 체크는 그대로 (각자 그날 1번, 1코인)
      · 한 명이라도 체크되면 급여 완료·3일 주기(state.geo.lastFeed) 갱신, 0명이 되면 급여 기록도 취소
      · 같은 사람을 다시 누르면 그 사람만 체크 해제 + 그날 받은 1코인 회수 */
@@ -3085,7 +3085,7 @@ window.__ART__ = {
 
     var weekBox = h('div', { class: 'week', id: 'week-' + kidId });
 
-    /* 📚 주말 숙제 (토·일 통합) — 은우만. 엄마 모드(0203) 잠금과 상관없이 아이가 직접 체크한다 */
+    /* 📚 주말 숙제 (토·일 통합) — 은우만. 엄마 모드 잠금과 상관없이 아이가 직접 체크한다 */
     var weekendBox = null;
     if (kidId === WEEKEND_KID) {
       weekendBox = h('div', { class: 'wk', id: 'wk-' + kidId });
@@ -4625,7 +4625,7 @@ window.__ART__ = {
     $('#lockGo').textContent = change ? '바꾸기' : '열기';
     $('#lockHint').textContent = change
       ? '바꿔도 지금 기록은 그대로예요'
-      : '기본 비밀번호는 0203이에요 · 연 뒤에 바꿀 수 있어요';
+      : '비밀번호는 가족만 알고 있어요 · 연 뒤에 바꿀 수 있어요';
     veil.hidden = false;
     document.body.classList.add('lock-veil-open');
     setTimeout(function () {
@@ -5209,13 +5209,15 @@ window.__ART__ = {
 
   function cloneData(x) { return JSON.parse(JSON.stringify(x)); }
 
-  function sharedPayload() {
+  function sharedOf(obj) {
     var out = {};
-    Object.keys(state).forEach(function (k) {
-      if (SYNC_LOCAL_ONLY.indexOf(k) === -1) out[k] = state[k];
+    Object.keys(obj || {}).forEach(function (k) {
+      if (SYNC_LOCAL_ONLY.indexOf(k) === -1) out[k] = obj[k];
     });
     return out;
   }
+
+  function sharedPayload() { return sharedOf(state); }
 
   function diffKeys(next, prev) {
     var keys = [];
@@ -5293,28 +5295,46 @@ window.__ART__ = {
     if (window.scrollX !== sx || window.scrollY !== sy) window.scrollTo(sx, sy);
   }
 
-  /* 서버 상태를 화면에 반영 */
+  /* 서버 상태를 화면에 반영
+     · 예전에는 _sync.updatedAt 숫자만 비교했는데, 두 기기가 거의 동시에 저장하거나
+       _sync 기록이 늦거나 빠지면 새 내용을 '이미 반영한 것'으로 착각해 조용히 건너뛰었다.
+       (그래서 한쪽 화면만 바뀌고 다른 폰은 그대로인 일이 생겼다)
+       지금은 실제 내용(지문)이 다르면 반영하고, 숫자는 늦게 온 옛 응답을 거르는 데만 쓴다. */
   function applyRemote(remote, force) {
     if (!remote || typeof remote !== 'object') return false;
     var meta = (remote._sync && typeof remote._sync === 'object') ? remote._sync : null;
     var stamp = meta ? (Number(meta.updatedAt) || 0) : 0;
-    if (meta && meta.clientId === clientId) return false;          // 내가 올린 것이 돌아온 것
-    if (!force && stamp && stamp <= lastAppliedStamp) return false; // 이미 반영한 것
-    if (!force && (pushTimer || pushInFlight)) {                    // 내 변경을 먼저 올리고 나서
-      pendingRemote = remote;
-      return false;
-    }
     var incoming = {};
     Object.keys(remote).forEach(function (k) {
       if (k === '_sync' || SYNC_LOCAL_ONLY.indexOf(k) !== -1) return;
       incoming[k] = remote[k];
     });
-    SYNC_LOCAL_ONLY.forEach(function (k) { if (state[k] !== undefined) incoming[k] = state[k]; });
-    state = normalize(incoming);
+    var next = normalize(incoming);
+    /* 이 기기에 이미 있는 그대로면 다시 그리지 않는다 (내가 올린 것이 돌아온 경우 포함) */
+    if (!force && JSON.stringify(sharedOf(next)) === JSON.stringify(sharedPayload())) return false;
+    if (!force && (pushTimer || pushInFlight)) {                    // 내 변경을 먼저 올리고 나서
+      pendingRemote = remote;
+      return false;
+    }
+    /* 늦게 도착한 옛 응답이 새 상태를 되돌리지 않게 (같은 번호면 받아들인다) */
+    if (!force && stamp && lastAppliedStamp && stamp < lastAppliedStamp) return false;
+    /* 아직 서버에 못 올린 내 변경(전송 실패 등)은 지우지 않고, 나머지만 서버 값으로 맞춘다.
+       예전에는 이 경우에도 서버 값으로 통째로 바꿔 버려서, 방금 고친 것이 내 화면에서도 사라졌다. */
+    var unsent = shadow ? diffKeys(sharedPayload(), shadow) : [];
+    var remoteState = cloneData(next);
+    if (unsent.length) {
+      unsent.forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(state, k)) next[k] = cloneData(state[k]);
+      });
+    }
+    SYNC_LOCAL_ONLY.forEach(function (k) { if (state[k] !== undefined) next[k] = state[k]; });
+    state = next;
     if (stamp) lastAppliedStamp = stamp;
     writeLocal();
-    shadow = cloneData(sharedPayload());
+    /* 비교 기준은 '서버가 준 그대로'로 두어, 위에서 살린 내 변경이 다음 전송에서 다시 올라가게 한다 */
+    shadow = cloneData(sharedOf(remoteState));
     softRender();
+    if (unsent.length) queuePush(250);
     return true;
   }
 
@@ -5349,7 +5369,7 @@ window.__ART__ = {
   /* 서버가 완전히 비어 있을 때만 초기 상태를 올린다 (빈 값으로 덮어쓰기 금지) */
   function seedServer() {
     seeded = true;
-    var payload = sharedPayload();
+    var payload = cloneData(sharedPayload());
     var stamp = Date.now();
     payload._sync = { updatedAt: stamp, clientId: clientId };
     setSyncMode('saving');
@@ -5360,6 +5380,7 @@ window.__ART__ = {
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       shadow = cloneData(sharedPayload());
+      lastAppliedStamp = Math.max(lastAppliedStamp, stamp);
       setSyncMode('ok');
       return true;
     }).catch(function () { onSyncFail(); return false; });
@@ -5378,16 +5399,24 @@ window.__ART__ = {
   function pushChanges() {
     if (!state) return;
     if (pushInFlight) { queuePush(250); return; }
-    if (!shadow) { queuePush(1500); return; }   // 서버 상태를 아직 모른다 → 먼저 읽어 본 뒤에 올린다
-    var payload = sharedPayload();
-    var keys = diffKeys(payload, shadow);
-    if (!keys.length) { if (syncMode !== 'off' && !pushInFlight) setSyncMode('ok'); return; }
-    if (!navigator.onLine) { setSyncMode('off'); return; }
+    if (!shadow) { queuePush(1500); refreshRemote(); return; }   // 서버 상태를 아직 모른다 → 먼저 읽어 본 뒤에 올린다
+    /* 보내는 순간의 상태를 깊은 복사로 떠 둔다.
+       예전에는 state의 하위 객체를 그대로 참조한 채로 보내고, 응답이 온 뒤에 그 참조를 shadow로 삼아서
+       전송 중에 생긴 두 번째 수정이 shadow에 같이 섞여 '이미 보낸 것'으로 취급됐다.
+       (빠르게 두 번 저장하면 두 번째 것이 서버·다른 폰에 영영 안 올라갔다) */
+    var snapshot = cloneData(sharedPayload());
+    var keys = diffKeys(snapshot, shadow);
+    if (!keys.length) {
+      if (pendingRemote) { var pr0 = pendingRemote; pendingRemote = null; applyRemote(pr0, false); }
+      if (syncMode !== 'off' && !pushInFlight) setSyncMode('ok');
+      return;
+    }
+    if (!navigator.onLine) { setSyncMode('off'); retryPushSoon(); return; }
     var stamp = Date.now();
     pushInFlight = true;
     setSyncMode('saving');
     var jobs = keys.map(function (k) {
-      var v = payload[k];
+      var v = snapshot[k];
       return fetch(syncKeyUrl(k), {
         method: 'PUT', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
@@ -5403,10 +5432,13 @@ window.__ART__ = {
       });
     }).then(function (r) {
       if (r && !r.ok) throw new Error('HTTP ' + r.status);
-      shadow = cloneData(payload);
+      shadow = cloneData(snapshot);   // 실제로 보낸 그 상태를 기준으로 삼는다
+      lastAppliedStamp = Math.max(lastAppliedStamp, stamp);   // 내가 쓴 것보다 옛 응답이 되돌리지 않게
       pushInFlight = false;
       syncFailCount = 0;
       setSyncMode('ok');
+      /* 보내는 동안 또 바뀐 게 있으면 바로 이어서 보낸다 */
+      if (diffKeys(sharedPayload(), shadow).length) queuePush(60);
       if (pendingRemote) {
         var pr = pendingRemote;
         pendingRemote = null;
@@ -5415,7 +5447,20 @@ window.__ART__ = {
     }).catch(function () {
       pushInFlight = false;
       onSyncFail();
+      retryPushSoon();   // 한 번 실패했다고 이 기기에만 남겨 두지 않는다
     });
+  }
+
+  /* 못 보낸 변경은 조금씩 간격을 늘려 가며 다시 보낸다 */
+  var pushRetryTimer = null;
+  function retryPushSoon() {
+    clearTimeout(pushRetryTimer);
+    var delay = Math.min(30000, 1200 * Math.pow(2, Math.min(syncFailCount, 4)));
+    pushRetryTimer = setTimeout(function () {
+      if (!state) return;
+      if (!shadow) { refreshRemote(); return; }
+      if (diffKeys(sharedPayload(), shadow).length) pushChanges();
+    }, delay);
   }
 
   /* 실시간 스트림 (SSE) */
@@ -5458,6 +5503,43 @@ window.__ART__ = {
     }, delay);
   }
 
+  /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
+  var BUILD = '2026-12-03.1';
+  var versionTimer = null;
+  var lastVersionCheck = 0;
+
+  function checkVersion(force) {
+    var now = Date.now();
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;   // file:// 로 열었을 때는 확인하지 않는다
+    if (now - lastVersionCheck < (force ? 1500 : 20000)) return;
+    lastVersionCheck = now;
+    if (!window.fetch) return;
+    fetch('./version.json?t=' + now, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (j && j.build && j.build !== BUILD) {
+        /* 같은 버전으로 한 번 새로고침했는데도 여전히 다르면(배포 파일이 서로 안 맞을 때)
+           무한 새로고침에 빠지지 않게 그만둔다 */
+        var tried = '';
+        try { tried = sessionStorage.getItem('familyDashboard.buildTried') || ''; } catch (e) {}
+        if (tried === j.build) return;
+        try { sessionStorage.setItem('familyDashboard.buildTried', j.build); } catch (e) {}
+        /* 주소에 ?v=를 붙여 새로 받는다 — GitHub Pages가 10분 동안 캐시한 HTML을 피하려고 */
+        location.replace(location.pathname + '?v=' + encodeURIComponent(j.build));
+      } else {
+        try { sessionStorage.removeItem('familyDashboard.buildTried'); } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+
+  function scheduleVersionCheck() {
+    clearTimeout(versionTimer);
+    versionTimer = setTimeout(function () {
+      checkVersion(true);
+      scheduleVersionCheck();
+    }, 10 * 60 * 1000);
+  }
+
   function bootSync() {
     seeded = false;
     shadow = null;
@@ -5487,6 +5569,8 @@ window.__ART__ = {
       startStream();
       schedulePoll();
       queuePush(400);
+      checkVersion(true);
+      scheduleVersionCheck();
     });
   }
 
@@ -5517,9 +5601,18 @@ window.__ART__ = {
       toast('인터넷이 끊겼어요 · 이 기기에만 저장돼요');
     });
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) scheduleRemoteRefresh(120);
+      if (!document.hidden) {
+        scheduleRemoteRefresh(120);
+        if (!es || es.readyState === 2) startStream();   // 백그라운드에 다녀오면 실시간 연결을 다시 건다
+        checkVersion(true);
+      }
     });
-    window.addEventListener('focus', function () { scheduleRemoteRefresh(200); });
+    window.addEventListener('focus', function () { scheduleRemoteRefresh(200); checkVersion(false); });
+    window.addEventListener('pageshow', function (ev) {
+      /* 뒤로가기·앱 전환으로 되살아난 페이지(bfcache)는 실시간 연결이 끊겨 있다 */
+      if (ev && ev.persisted) { startStream(); scheduleRemoteRefresh(80); }
+      checkVersion(true);
+    });
     window.addEventListener('pagehide', function () {
       // 마지막 변경이 남아 있으면 보내고 나간다
       if (pushTimer && shadow) {
