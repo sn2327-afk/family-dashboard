@@ -728,6 +728,8 @@
   .wd.today{background:var(--kbg,#F6F9FC);}
   .wd.today .l{color:var(--kink,#2D6D95);}
   .wd.future{opacity:.42;}
+  .wd.rest{opacity:.75;}
+  .wd.rest .d{font-size:11px;font-weight:700;color:#C2B2A6;background:#F7F2EC;border-style:solid;border-color:#EFE4D9;}
   .week-sub{margin:9px 0 0;font-size:12px;font-weight:700;color:#AE9C92;}
 
   /* 🏆 일주일 완료 코인 뱃지 (은우·다윤 +2) */
@@ -1970,8 +1972,16 @@ window.__ART__ = {
   var SYNC_LOCAL_ONLY = ['tab', 'chatAuthor'];
   var SYNC_PUSH_DEBOUNCE = 150;   // 입력 후 서버로 보내기까지 기다리는 시간(ms)
 
-  /* 요일이 정해진 할 일 (0=일 … 6=토) — 은우 숙제는 화·금요일만 */
-  var TASK_DAYS = { 'eunwoo-homework': [2, 5] };
+  /* 요일이 정해진 할 일 (0=일 … 6=토)
+     · 은우 눈높이는 평일(월~금)만, 은우 숙제는 화·금요일만
+     · 다윤 숙제·인강도 평일(월~금)만 — 토·일은 쉬는 날이라 목록에 뜨지 않는다 */
+  var WEEKDAYS = [1, 2, 3, 4, 5];
+  var TASK_DAYS = {
+    'eunwoo-eyelevel': WEEKDAYS,
+    'eunwoo-homework': [2, 5],
+    'dayun-homework': WEEKDAYS,
+    'dayun-lecture': WEEKDAYS
+  };
   var DICTATION_KID = 'eunwoo';     // 금요일 받아쓰기 점수는 은우만
   /* 💯 받아쓰기 100점 → 그 주(금요일 날짜 키) 1코인 자동 적립 · 엄마 잠금과 무관하게 아이가 저장한다 */
   var DICT_REWARD_SCORE = 100;
@@ -1990,7 +2000,8 @@ window.__ART__ = {
   var WEEKEND_LABEL = '주말 숙제 완료 (+1)';
 
   /* 🏆 일주일 완료 코인 — 그 주(월~일) 루틴을 모두 채우면 지급, 주(월요일 키)당 1번
-     · 다윤: 다윤 숙제·인강 모두 → +2   · 은우: 눈높이(매일)·숙제(화·금) 모두 → +2
+     · 다윤: 다윤 숙제·인강 모두 → +2   · 은우: 눈높이(평일)·숙제(화·금) 모두 → +2
+     · 토·일은 둘 다 할 일이 없어 기준 일수에서 빠진다 (평일 5일 기준)
      · 주말 숙제·빨래 개기·받아쓰기 100점은 각자 다른 미션이라 이 계산에 섮이지 않는다 */
   var WEEK_REWARDS = {
     eunwoo: {
@@ -2043,7 +2054,7 @@ window.__ART__ = {
       name: '은우', emoji: '👦', art: ART.eunwoo || '', theme: 'sky',
       color: '#9FCDEF', bg: '#EAF4FD', ink: '#2C6A96',
       defaults: [
-        { id: 'eunwoo-eyelevel', emoji: '📘', label: '은우 눈높이' },
+        { id: 'eunwoo-eyelevel', emoji: '📘', label: '은우 눈높이', days: [1, 2, 3, 4, 5] },
         { id: 'eunwoo-homework', emoji: '✏️', label: '은우 숙제', days: [2, 5] }
       ]
     },
@@ -2051,8 +2062,8 @@ window.__ART__ = {
       name: '다윤', emoji: '👧', art: ART.dayun || '', theme: 'rose',
       color: '#F4AFC3', bg: '#FDECF2', ink: '#A34D68',
       defaults: [
-        { id: 'dayun-homework', emoji: '📚', label: '다윤 숙제' },
-        { id: 'dayun-lecture', emoji: '💻', label: '다윤 인강' }
+        { id: 'dayun-homework', emoji: '📚', label: '다윤 숙제', days: [1, 2, 3, 4, 5] },
+        { id: 'dayun-lecture', emoji: '💻', label: '다윤 인강', days: [1, 2, 3, 4, 5] }
       ]
     }
   };
@@ -2655,7 +2666,7 @@ window.__ART__ = {
     $('#barFill').style.width = pct + '%';
 
     var sub = $('#progressSub');
-    if (!total) sub.textContent = '항목이 없어요';
+    if (!total) sub.textContent = (now.getDay() === 0 || now.getDay() === 6) ? '주말은 쉬는 날이에요 🌿' : '항목이 없어요';
     else if (done === total) sub.textContent = '오늘 루틴 모두 완료! 🎉 (' + done + '/' + total + ')';
     else if (done === 0) sub.textContent = total + '개 중 아직 0개 · 하나씩 해볼까요?';
     else sub.textContent = done + ' / ' + total + ' 완료 · ' + (total - done) + '개 남았어요';
@@ -3180,6 +3191,14 @@ window.__ART__ = {
     toast('추가했어요: ' + label);
   }
 
+  function topicParticle(word) {
+    /* 받침이 있으면 '은', 없으면 '는' — '다윤 인강은' / '은우 눈높이는' */
+    var s = String(word || '');
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '는';
+    return ((c - 0xAC00) % 28) ? '은' : '는';
+  }
+
   function renderKid(kidId) {
     var cfg = KIDS[kidId];
     var box = $('#tasks-' + kidId);
@@ -3187,11 +3206,18 @@ window.__ART__ = {
     var rec = dayRead(todayKey());
     clear(box);
     var list = tasksOn(kidId, todayKey());
-    var hwIds = HOMEWORK_TASKS[kidId] || [];
+    var allTasks = state.tasks[kidId] || [];
+    var hwIds = (HOMEWORK_TASKS[kidId] || []).filter(function (id) {
+      return list.some(function (t) { return t.id === id; });   /* 오늘 목록에 뜬 숙제만 */
+    });
     var hwOff = homeworkOff(kidId, todayKey());
 
     if (!list.length) {
-      box.appendChild(h('p', { class: 'empty', text: '오늘은 할 일이 없어요. 아래에서 추가해 보세요.' }));
+      /* 요일 제한 때문에 오늘 할 일이 없는 날(주말)과 진짜 빈 카드를 구분한다 */
+      box.appendChild(h('p', {
+        class: 'empty',
+        text: allTasks.length ? '오늘은 쉬는 날이에요 🌿' : '오늘은 할 일이 없어요. 아래에서 추가해 보세요.'
+      }));
     }
 
     list.forEach(function (task) {
@@ -3241,11 +3267,15 @@ window.__ART__ = {
       ]));
     }
 
-    /* 요일이 정해진 할 일 안내 (은우 숙제 → 화·금요일) */
+    /* 요일이 정해진 할 일 안내 (은우 눈높이·다윤 숙제 → 평일, 은우 숙제 → 화·금요일) */
     var sched = (state.tasks[kidId] || []).filter(function (t) { return taskDays(t); });
     if (sched.length) {
       var parts = sched.map(function (t) {
-        return t.label + '는 ' + t.days.map(function (n) { return WEEK[n]; }).join('·') + '요일';
+        var dd = t.days;
+        var label = (dd.length === 5 && dd.join(',') === '1,2,3,4,5')
+          ? '평일'
+          : dd.map(function (n) { return WEEK[n]; }).join('·') + '요일';
+        return t.label + topicParticle(t.label) + ' ' + label;
       });
       box.appendChild(h('p', { class: 'task-note', id: 'note-' + kidId, text: '🗓️ ' + parts.join(' · ') }));
     }
@@ -3263,7 +3293,7 @@ window.__ART__ = {
   function renderWeek(kidId) {
     var box = $('#week-' + kidId);
     clear(box);
-    var total = tasksFor(kidId, todayKey()).length;
+    var total = (state.tasks[kidId] || []).length;   /* 오늘 말고 이 아이에게 설정된 할 일 전체 */
     var days = weekDates();
     var today = todayKey();
 
@@ -3278,17 +3308,18 @@ window.__ART__ = {
     box.appendChild(h('div', { class: 'week-title', text: '이번 주 (월~일)' }));
     var grid = h('div', { class: 'week-days' });
 
-    var fullDays = 0, elapsed = 0, weekFull = 0;
+    var fullDays = 0, weekFull = 0, needDays = 0, elapsedNeed = 0;
 
     days.forEach(function (d, idx) {
       var key = ymd(d);
       var rec = dayRead(key);
-      /* 그날 해야 하는 할 일만 모수에 넣는다 (화·금이 아닌 날은 은우 숙제 제외) */
+      /* 그날 해야 하는 할 일만 모수에 넣는다 (주말은 은우·다윤 모두 할 일 없음) */
       var dayList = tasksFor(kidId, key);
       var dayTotal = dayList.length;
+      if (dayTotal > 0) needDays++;               /* 주간 완료 기준 일수 — 할 일이 있는 날만 센다 */
       var doneCount = 0;
       dayList.forEach(function (t) { if (rec.kids[kidId][t.id]) doneCount++; });
-      if (dayIsFull(kidId, key)) weekFull++;      // 주간 완료 뱃지용 — 미래 날짜는 자동으로 미완료
+      if (dayTotal > 0 && dayIsFull(kidId, key)) weekFull++;   // 주간 완료 뱃지용 — 미래 날짜는 자동으로 미완료
       var isFuture = key > today;
       var isToday = key === today;
 
@@ -3298,9 +3329,13 @@ window.__ART__ = {
 
       var bubble = h('span', { class: 'd' });
 
-      if (!isFuture) {
-        elapsed++;
-        if (dayTotal > 0 && doneCount === dayTotal) {
+      if (dayTotal === 0) {
+        /* 그날 할 일이 없는 날(주말) — 쉬는 날로 보여 주고 완료 기준에서도 뺀다 */
+        cls += ' rest';
+        bubble.textContent = '쉼';
+      } else if (!isFuture) {
+        elapsedNeed++;
+        if (doneCount === dayTotal) {
           cls += ' full';
           bubble.textContent = '✓';
           fullDays++;
@@ -3316,7 +3351,7 @@ window.__ART__ = {
         bubble.textContent = '';
       }
 
-      grid.appendChild(h('div', { class: cls, title: (d.getMonth() + 1) + '/' + d.getDate() + ' · ' + doneCount + '/' + dayTotal + (homeworkOff(kidId, key) ? ' · 숙제 없는 날 ✨' : '') }, [
+      grid.appendChild(h('div', { class: cls, title: (d.getMonth() + 1) + '/' + d.getDate() + ' · ' + (dayTotal ? doneCount + '/' + dayTotal : '쉬는 날') + (homeworkOff(kidId, key) ? ' · 숙제 없는 날 ✨' : '') }, [
         h('span', { class: 'l', text: WEEK[d.getDay()] }),
         bubble
       ]));
@@ -3326,8 +3361,8 @@ window.__ART__ = {
 
     var sub;
     if (total === 0) sub = '할 일을 추가하면 기록이 쌓여요';
-    else if (elapsed === 0) sub = '이번 주 기록';
-    else sub = '이번 주 ' + fullDays + '/' + elapsed + '일 모두 완료 · ' + cfgName(kidId);
+    else if (elapsedNeed === 0) sub = '이번 주 기록';
+    else sub = '이번 주 ' + fullDays + '/' + elapsedNeed + '일 모두 완료 · ' + cfgName(kidId);
     box.appendChild(h('p', { class: 'week-sub', text: sub }));
 
     /* 🏆 은우·다윤 카드: 이번 주 전부 완료 코인 뱃지 (기준 일수를 그대로 보여 준다) */
@@ -3339,7 +3374,7 @@ window.__ART__ = {
       }, [
         h('span', { text: weekPaid
           ? weekCfg.done
-          : weekCfg.hint + ' (현재 ' + weekFull + '/' + days.length + '일)' })
+          : weekCfg.hint + ' (현재 ' + weekFull + '/' + needDays + '일)' })
       ]));
     }
   }
@@ -4230,7 +4265,7 @@ window.__ART__ = {
     return (typeof id === 'string') ? id : '';
   }
 
-  /* 그날 해야 할 일을 모두 했나 — 할 일이 없는 날은 완료로 본다 */
+  /* 그날 해야 할 일을 모두 했나 — 할 일이 없는 날(주말)은 그 자체로 완료로 본다 */
   function dayIsFull(kidId, key) {
     var rec = dayRead(key);
     var list = tasksFor(kidId, key);
@@ -4238,9 +4273,20 @@ window.__ART__ = {
     return list.every(function (t) { return !!rec.kids[kidId][t.id]; });
   }
 
+  /* 그 주에 할 일이 있는 날 수 — 주말처럼 할 일 없는 날은 주간 완료 기준에서 뺀다 */
+  function weekTaskDays(kidId) {
+    var n = 0;
+    weekDates().forEach(function (d) { if (tasksFor(kidId, ymd(d)).length) n++; });
+    return n;
+  }
+
+  /* 그 주에 할 일이 있는 날 중 모두 채운 날 수 */
   function weekFullDays(kidId) {
     var n = 0;
-    weekDates().forEach(function (d) { if (dayIsFull(kidId, ymd(d))) n++; });
+    weekDates().forEach(function (d) {
+      var k = ymd(d);
+      if (tasksFor(kidId, k).length && dayIsFull(kidId, k)) n++;
+    });
     return n;
   }
 
@@ -4281,16 +4327,17 @@ window.__ART__ = {
     return true;
   }
 
-  /* 이번 주가 다 채워졌으면 지급, 깨졌으면 회수 */
+  /* 이번 주가 다 채워졌으면 지급, 깨졌으면 회수 (기준 = 할 일이 있는 날, 주말 제외) */
   function reconcileWeekReward(kidId) {
     var cfg = weekRewardCfg(kidId);
     if (!cfg) return false;
     var key = weekRewardKey();
-    var days = weekDates().length;
+    var need = weekTaskDays(kidId);
+    if (need === 0) return false;          /* 그 주에 해야 할 날이 없으면 지급하지 않는다 */
     var full = weekFullDays(kidId);
     var got = !!weekRewardLogId(kidId, key);
-    if (full >= days && !got) return grantWeekReward(kidId, key);
-    if (full < days && got) return revokeWeekReward(kidId, key);
+    if (full >= need && !got) return grantWeekReward(kidId, key);
+    if (full < need && got) return revokeWeekReward(kidId, key);
     return false;
   }
 
@@ -5504,7 +5551,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-03.1';
+  var BUILD = '2026-12-13.1';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
