@@ -3,7 +3,7 @@
 가족용 체크리스트 대시보드입니다. `index.html` 파일 하나로 동작하고, 인터넷이 없어도 열립니다.
 
 - 주소: https://sn2327-afk.github.io/family-dashboard/
-- 화면: **상단 분류 폴더**(오늘 루틴 · 코인상점 · 코인내역 · 포켓몬 도감 · 도마뱀·수업 · 메모·톡 · 전체) · 도마뱀 밥 주기(**🦎 오늘 밥 준 사람 +1코인** — 아빠(소민)·은우·다윤 각각 체크) · 은우/다윤 루틴(**👕 빨래 개기 +1코인** · 은우 **💯 받아쓰기 100점 +1코인** · 은우 **📚 주말 숙제 +1코인** · **🏆 일주일 완료 +2코인**(은우·다윤, 평일 5일 기준)) · 코인 지갑/먹거리 상점(**엄마 전용 잠금**) · 포켓몬 도감 · 가족 랜덤 미션 · 우리집 한줄 톡 · 주말 수업 횟수 · 장보기/가족 메모 · 오늘의 저녁 메뉴
+- 화면: **상단 분류 폴더**(오늘 루틴 · 코인상점 · 코인내역 · 코인룰렛 · 포켓몬 도감 · 도마뱀·수업 · 메모·톡 · 전체) · 🎡 **코인룰렛(테스트 모드 · 실제 코인·DB 무손실)** · 도마뱀 밥 주기(**🦎 오늘 밥 준 사람 +1코인** — 아빠(소민)·은우·다윤 각각 체크) · 은우/다윤 루틴(**👕 빨래 개기 +1코인** · 은우 **💯 받아쓰기 100점 +1코인** · 은우 **📚 주말 숙제 +1코인** · **🏆 일주일 완료 +2코인**(은우·다윤, 평일 5일 기준)) · 코인 지갑/먹거리 상점(**엄마 전용 잠금**) · 포켓몬 도감 · 가족 랜덤 미션 · 우리집 한줄 톡 · 주말 수업 횟수 · 장보기/가족 메모 · 오늘의 저녁 메뉴
 - 그림: 맨 위 히어로 사진은 새남 님이 보내 주신 크레파스 가족 그림(`우리가족 ♡ 행복해 ♡`, 2026-11-23 교체)을 600×600 WebP로 줄여 base64 인라인으로 넣었습니다 — 정사각형 그대로 잘리지 않게 표시합니다. 도마뱀·은우/다윤 얼굴은 동글동글 파스텔 치비 일러스트(base64 인라인). 파일 하나로 열려도 그림이 그대로 보입니다.
 - 공부 타이머·태블릿 종료 기능은 2026-11-16 새남 님 요청으로 화면에서 뺐습니다. (기기에 남아 있던 `timer` 값은 읽지 않고 그냥 무시합니다)
 
@@ -20,7 +20,7 @@
 
 ## 상단 분류 폴더 (2026-11-20 추가)
 
-- 헤더 바로 아래에 폴더 탭이 붙어 있습니다(`📋 전체` · `🏠 오늘 루틴` · `🎁 코인상점` · `🧾 코인내역` · `📖 포켓몬 도감` · `🦎 도마뱀·수업` · `📝 메모·톡`). `🧾 코인내역`은 2026-12-21.2에 `🎁 코인상점` 바로 옆에 추가되었습니다. 누르면 그 분류 카드만 보여서 아래로 길게 내려가지 않아도 됩니다. 스크롤해도 위에 붙어 있습니다(가로 스크롤 칩).
+- 헤더 바로 아래에 폴더 탭이 붙어 있습니다(`📋 전체` · `🏠 오늘 루틴` · `🎁 코인상점` · `🧾 코인내역` · `🎡 코인룰렛` · `📖 포켓몬 도감` · `🦎 도마뱀·수업` · `📝 메모·톡` — 모두 8개). `🧾 코인내역`은 2026-12-21.2에 `🎁 코인상점` 바로 옆에 추가되었고, `🎡 코인룰렛`은 2026-12-21.3에 `🧾 코인내역` 바로 뒤에 추가되었습니다. 누르면 그 분류 카드만 보여서 아래로 길게 내려가지 않아도 됩니다. 스크롤해도 위에 붙어 있습니다(가로 스크롤 칩).
 - **처음 열면 `📋 전체`**가 선택되어 모든 카드가 한눈에 보이고, 그다음에 하위 분류를 눌러 하나씩 봅니다. (11-20 순서·기본값 변경)
 - 폴더는 카드를 숨기기만 하고 화면에서 없애지 않습니다 → 폴더를 오가도 입력 중이던 값·체크 상태·실시간 동기화가 그대로 유지됩니다.
 - 마지막으로 고른 폴더는 이 기기에 기억됩니다(`localStorage.familyDashboard.folder.v2`). 키를 v2로 올려서, 예전에 `today`로 저장돼 있던 기기도 이번 업데이트 뒤 처음 열 때는 `전체`가 먼저 보입니다. `📋 전체`에서는 백업·초기화가 있는 푸터까지 보입니다.
@@ -48,6 +48,18 @@
 - 저장 위치: **`state.coins.history`** — `{ id, who, delta, reason, icon, cat, at }` 배열, 최신이 맨 앞, 최근 **200건**까지만 유지합니다. 예전 `state.coins.log`(지급 id 보관·회수용)는 그대로 두고, 새 `history`가 없는 기존 기록은 처음 불러올 때 `coins.log`에서 분류·아이콘을 붙여 옮겨 채웁니다(기존 잔액·기록은 건드리지 않음).
 - `먹거리 교환`은 지금처럼 `state.shop.history`(교환 내역)에만 남고 코인 받은 내역에는 섞지 않습니다.
 - 검증(2026-12-21.2 🧾 코인내역 폴더 분리): `sh tmp/pw.sh tmp/coinhist_e2e.py` 168/168 PASS (모의 Firebase · 실제 DB 쓰기 0건 · 적립/회수/수동 조절/필터/더보기/200건 상한/폴더 전환 `🎁 코인상점`·`🧾 코인내역`·`📋 전체`/320px 넘침 0) · `sh tmp/pw.sh tmp/weekday_e2e.py` 88/88 PASS · `sh tmp/pw.sh tmp/class_dec_e2e.py` 60/60 PASS · 라이브 `sh tmp/pw.sh tmp/coinhist_live_check.py` PASS (읽기 전용 · PUT 0건).
+
+
+## 🎡 코인룰렛 — 테스트 모드 (2026-12-21.3 추가)
+
+- 상단 폴더 `🎡 코인룰렛`을 누르면 보이는 **`#rouletteCard`**(`data-folder="roulette"`) 카드입니다. 카드 맨 위에 **`🧪 테스트 모드 · 돌려도 실제 코인은 안 바뀌어요`** 배지가 있습니다.
+- **돌려도 실제 코인·가족 기록(Firebase DB)은 그대로입니다.** 룰렛은 보여 주기·놀이용이라 `state.coins`·`state`를 쓰지 않고 `save()`·`queuePush()`를 부르지 않습니다(Firebase 쓰기 0건).
+- **원형 룰렛 휠**: `<canvas id="rouletteWheel">` 640×640 내부 해상도(화면에서는 카드 폭에 맞춰 최대 302px, 320px 화면에서는 256px). 기본 8칸은 `🪙 +1코인` · `😅 꽝!` · `🪙 +2코인` · `🔄 한 번 더!` · `🪙 +1코인` · `✨ +3코인` · `😅 꽝!` · `🎉 +5코인`이고 파스텔 8색을 번갈아 칠합니다. 위쪽 12시 고정 핀(`.rt-pin`)과 큰 **`🎡 룰렛 돌리기!`** 버튼이 있습니다.
+- **회전과 당첨의 수학적 일치**: 누르면 3.6초 동안 앞 14%는 가속, 나머지는 감속하며 5~6바퀴 돈 뒤 멈춥니다. 먼저 당첨 칸을 정하고 그 칸의 가운데(양끝에서 22~78% 안쪽)에 핀이 오도록 회전각을 계산하지만, 표시되는 결과는 **멈춘 순간의 실제 회전각에서 다시 계산**합니다(`rtWinnerIndex`: 0번 칸 중심이 12시일 때 `rot=0`, 칸 번호 = `floor((seg/2 − rot) 을 2π로 나눈 나머지 / seg)`). 그래서 화면의 핀이 가리키는 칸과 결과 배너가 항상 같습니다.
+- 결과는 카드 안 배너(`#rouletteResult`, `🎉 테스트 당첨 결과` + 큰 글씨 `#rouletteResultText`)에 크게 뜨고, 당첨 칸에 주황 테두리 강조가 들어갑니다.
+- **칸 편집(테스트용)**: `✏️ 칸 편집 (테스트용 · 이 기기에만 임시 저장)`을 펼치면 칸 추가(최대 12개)·문구 수정·삭제(최소 2개)·`🔄 기본값 복원`이 됩니다. 바꾼 칸은 **이 기기 브라우저의 별도 키 `localStorage.familyDashboard.rouletteItems.v1`에만** 임시 저장하고, 기존 앱 저장(`familyDashboard.v1`)·Firebase에는 쓰지 않습니다. `기본값 복원`을 누르면 이 키를 지우고 기본 8칸으로 돌아갑니다.
+- **최근 테스트 결과**(`#rouletteHist`): 최근 10개까지 `#번호 · 결과 문구 · 시:분:초`로 보여 줍니다. 화면 메모리에만 있어 **새로고침하면 초기화**됩니다. 기록 상한과 칸 수에 맞춰 휠도 즉시 다시 그립니다.
+- 검증(2026-12-21.3 🎡 코인룰렛): `sh tmp/pw.sh tmp/roulette_e2e.py` 85/85 PASS (모의 Firebase · 실제 DB 쓰기 0건 · 폴더 탭 8개·`🎡 코인룰렛` 전환 · 3.6초 가속→감속 회전 · 11회 모두 핀-당첨 수학 일치 · 기록 10개 상한 · 칸 추가/수정/삭제/최소 2·최대 12/기본값 복원/새로고침 유지 · 320px·390px 가로 넘침 0 · `state.coins`·로컬 저장 불변). 회귀: `sh tmp/pw.sh tmp/coinhist_e2e.py` 168/168 PASS · `sh tmp/pw.sh tmp/weekday_e2e.py` 88/88 PASS · `sh tmp/pw.sh tmp/class_dec_e2e.py` 60/60 PASS · 라이브 `sh tmp/pw.sh tmp/roulette_live_check.py` PASS (읽기 전용 · PUT 0건).
 
 ## 엄마 전용 코인 잠금 (2026-11-20 추가)
 
@@ -169,5 +181,5 @@ bash tmp/deploy_sync.sh   # 빌드 → index.html(robots noindex) → git push
 - **정본은 `deploy-family-dashboard/index.html` 직접 수정입니다.** `tmp/build.py`(template.html+app.js)는 2026-11-20 이후 변경을 담지 못한 낡은 빌드라 재생성하면 최근 기능이 사라집니다.
 - 배포할 때마다 `index.html`의 `var BUILD = 'YYYY-MM-DD.n'`과 `version.json`의 `build`를 **같은 값**으로 올립니다. 그래야 가족 폰이 새 버전을 바로 받습니다(무한 새로고침 방지 장치도 들어 있음).
 - 이번 배포 검증: `sh tmp/pw.sh work/okchun-fix/e2e_sync.py` (2기기 전파·전송 중 두 번째 저장 유실·비밀번호 노출·새 버전 자동 반영 16항목, 모의 Firebase), `sh tmp/pw.sh work/okchun-fix/e2e_more.py` (열기만으로 PUT 0건·`_sync` 없는 변경 반영·실패 후 자동 재전송 4항목, 모의 Firebase)
-- 검증: `sh tmp/pw.sh tmp/coinhist_e2e.py` (2026-12-21: 🪙 코인 받은 내역 — 모든 미션 적립·회수·엄마 수동 조절·사람별 필터·더보기/접기·200건 상한·실데이터 스냅샷 320px 레이아웃 E2E 140항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/weekday_e2e.py` (2026-12-13: 은우 눈높이·다윤 숙제/인강 주말 숨김 · 주간 +2코인 평일 5일 기준 · 받아쓰기/빨래/상점 회귀 E2E 87항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/weekend_e2e.py` (은우 주말 숙제 토·일 통합·+1코인·회수 + 일주일 완료(은우·다윤 +2코인) + 상단 가족 그림 E2E 114항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/laundry_e2e.py` (빨래 개기 하루 1회·잠금 무관·용돈 분리 E2E 44항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/feedwho_e2e.py` (도마뱀 밥 준 사람 — 사람마다 따로 체크·사람별 하루 1회·0명이면 급여 취소·잠금 무관 E2E 82항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/lock_e2e.py` (엄마 잠금·탕후루 제외·다윤/소민 교환 E2E 67항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/e2e_pokemon.py` (포켓몬 도감·3지갑·폴더 탭 E2E 41항목, 모의 Firebase), `sh tmp/pw.sh tmp/shop_e2e.py` (코인·상점 E2E, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/check_live_shop.py` (라이브 화면 확인, 읽기만), `sh tmp/pw.sh tmp/okchun1_e2e.py` (옥춘사탕1개·1코인 렌더링·교환(−1코인)·옛 화면 갱신 E2E 26항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh work/okchun-fix/e2e_sync.py` (두 기기 실시간 동기화·비밀번호·새 버전 E2E 16항목, 모의 Firebase), `sh tmp/pw.sh work/okchun-fix/e2e_more.py` (4항목, 모의 Firebase), `python3 tmp/sync_offline.py` (오프라인 복귀), `sh tmp/pw.sh tmp/test_eunwoo.py` (은우 숙제 요일·받아쓰기 점수, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/check_live.py` (라이브 확인, 읽기만), `sh tmp/pw.sh tmp/check_live_weekend.py` (라이브 주말 숙제·다윤 뱃지·가족 그림 확인, PUT 차단·읽기만)
+- 검증: `sh tmp/pw.sh tmp/roulette_e2e.py` (2026-12-21.3: 🎡 코인룰렛 테스트 모드 — 폴더 탭 8개·룰렛 회전/핀-당첨 일치·칸 편집/복원·320/390 레이아웃·실제 코인/DB 무손실 E2E 85항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/coinhist_e2e.py` (2026-12-21: 🪙 코인 받은 내역 — 모든 미션 적립·회수·엄마 수동 조절·사람별 필터·더보기/접기·200건 상한·실데이터 스냅샷 320px 레이아웃 E2E 140항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/weekday_e2e.py` (2026-12-13: 은우 눈높이·다윤 숙제/인강 주말 숨김 · 주간 +2코인 평일 5일 기준 · 받아쓰기/빨래/상점 회귀 E2E 87항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/weekend_e2e.py` (은우 주말 숙제 토·일 통합·+1코인·회수 + 일주일 완료(은우·다윤 +2코인) + 상단 가족 그림 E2E 114항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/laundry_e2e.py` (빨래 개기 하루 1회·잠금 무관·용돈 분리 E2E 44항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/feedwho_e2e.py` (도마뱀 밥 준 사람 — 사람마다 따로 체크·사람별 하루 1회·0명이면 급여 취소·잠금 무관 E2E 82항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/lock_e2e.py` (엄마 잠금·탕후루 제외·다윤/소민 교환 E2E 67항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/e2e_pokemon.py` (포켓몬 도감·3지갑·폴더 탭 E2E 41항목, 모의 Firebase), `sh tmp/pw.sh tmp/shop_e2e.py` (코인·상점 E2E, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/check_live_shop.py` (라이브 화면 확인, 읽기만), `sh tmp/pw.sh tmp/okchun1_e2e.py` (옥춘사탕1개·1코인 렌더링·교환(−1코인)·옛 화면 갱신 E2E 26항목, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh work/okchun-fix/e2e_sync.py` (두 기기 실시간 동기화·비밀번호·새 버전 E2E 16항목, 모의 Firebase), `sh tmp/pw.sh work/okchun-fix/e2e_more.py` (4항목, 모의 Firebase), `python3 tmp/sync_offline.py` (오프라인 복귀), `sh tmp/pw.sh tmp/test_eunwoo.py` (은우 숙제 요일·받아쓰기 점수, 모의 Firebase로 실제 DB는 건드리지 않음), `sh tmp/pw.sh tmp/check_live.py` (라이브 확인, 읽기만), `sh tmp/pw.sh tmp/check_live_weekend.py` (라이브 주말 숙제·다윤 뱃지·가족 그림 확인, PUT 차단·읽기만)
 - 초기 상태로 되돌리기: `python3 tmp/reset_and_shot.py`

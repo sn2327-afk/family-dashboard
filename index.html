@@ -1685,6 +1685,115 @@
   .lock-box.shake{animation:lockShake .38s ease;}
   body.lock-veil-open{overflow:hidden;}
 
+  /* ───────── 🎡 코인룰렛 (테스트 모드) ───────── */
+  .roulette-card{
+    background:
+      radial-gradient(circle at 100% 0%, #F3EEFF 0%, rgba(243,238,255,0) 55%),
+      radial-gradient(circle at 0% 100%, #FFF5DF 0%, rgba(255,245,223,0) 58%),
+      linear-gradient(170deg,#FFFDFB,#FFF9F4);
+    border-color:#F1E6FA;
+  }
+  .rt-badge{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    margin:0 0 4px;padding:9px 10px;border-radius:15px;text-align:center;
+    background:linear-gradient(120deg,#EEFBF4,#FFF8E4);
+    border:2px dashed #B8E4D0;
+    font-size:12px;font-weight:800;color:#2C8069;letter-spacing:-.3px;line-height:1.35;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .rt-stage{display:flex;flex-direction:column;align-items:center;margin-top:6px;}
+  .rt-wheel-wrap{position:relative;width:min(302px,100%);max-width:100%;aspect-ratio:1/1;margin-top:16px;}
+  .rt-wheel-wrap canvas{display:block;width:100%;height:100%;border-radius:50%;}
+  .rt-pin{
+    position:absolute;left:50%;top:-13px;width:34px;height:42px;
+    transform:translateX(-50%);z-index:3;pointer-events:none;
+    filter:drop-shadow(0 3px 3px rgba(170,120,100,.28));
+  }
+  .rt-spin-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:min(302px,100%);min-height:56px;margin-top:16px;padding:12px 16px;
+    border:none;border-radius:18px;
+    background:linear-gradient(180deg,#FFE9A6,#FFD489);color:#7A5712;
+    font-family:var(--hand);font-weight:400;font-size:19px;letter-spacing:-.2px;
+    box-shadow:0 4px 0 #EFC57C;cursor:pointer;
+    transition:transform .1s,box-shadow .1s,filter .15s;
+  }
+  .rt-spin-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #EFC57C;}
+  .rt-spin-btn:disabled{cursor:default;filter:saturate(.7) brightness(.98);opacity:.86;}
+  .rt-spin-btn:focus-visible{outline:3px solid #FFC98A;outline-offset:2px;}
+  .rt-result{
+    width:min(302px,100%);margin-top:14px;padding:13px 12px 12px;border-radius:20px;
+    text-align:center;
+    background:linear-gradient(160deg,#FFF7DC,#FFEAF2 60%,#EEF6FF);
+    border:3px dashed #FFC99A;
+    box-shadow:0 4px 0 rgba(255,220,180,.55), 0 10px 22px rgba(240,180,150,.18);
+    animation:rtPop .38s cubic-bezier(.34,1.5,.5,1);
+    max-width:100%;
+  }
+  .rt-result[hidden]{display:none !important;}
+  @keyframes rtPop{0%{transform:scale(.72);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+  .rt-result-cap{display:block;font-size:11.5px;font-weight:800;color:#B4803C;letter-spacing:-.2px;}
+  .rt-result-text{
+    display:block;margin:3px 0 3px;font-family:var(--hand);font-weight:400;
+    font-size:26px;line-height:1.25;color:#6B4E37;letter-spacing:-.3px;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .rt-result-sub{display:block;font-size:10.5px;font-weight:700;color:#A1908A;letter-spacing:-.2px;}
+  .rt-hist-box{margin-top:18px;min-width:0;}
+  .rt-hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;}
+  .rt-hist-head h3{margin:0;font-family:var(--hand);font-weight:400;font-size:15px;color:#8A6A4E;}
+  .rt-hist-head span{font-size:11px;font-weight:800;color:#BCA88F;white-space:nowrap;}
+  .rt-hist{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+  .rt-hist li{
+    display:flex;align-items:center;gap:7px;min-width:0;
+    padding:7px 10px;border-radius:13px;background:#FFFDF9;border:1.5px solid #F6EAF3;
+    font-size:12px;font-weight:800;color:#7A6252;
+  }
+  .rt-hist li.rt-hist-empty{
+    display:block;padding:13px 10px;text-align:center;font-size:11.5px;font-weight:700;
+    color:#B09A86;background:#FFFAF4;border:2px dashed #F1E4D8;border-radius:15px;
+  }
+  .rt-hist-no{flex:0 0 auto;font-family:var(--hand);font-size:12px;color:#B79E8A;min-width:24px;}
+  .rt-hist-tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B5445;}
+  .rt-hist-at{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#B3A192;white-space:nowrap;}
+  .rt-edit{margin-top:14px;}
+  .rt-edit > summary{
+    list-style:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;max-width:100%;
+    font-size:12.5px;font-weight:800;color:#8A6F9E;
+    background:#F6F0FD;border-radius:999px;padding:8px 13px;min-height:38px;
+    line-height:1.3;word-break:keep-all;
+  }
+  .rt-edit > summary::-webkit-details-marker{display:none;}
+  .rt-edit > summary::after{content:'▾';font-size:11px;color:#B7A4CC;}
+  .rt-edit[open] > summary::after{content:'▴';}
+  .rt-edit-note{margin:9px 2px 0;font-size:11px;font-weight:700;color:#A1908A;line-height:1.45;}
+  .rt-items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;}
+  .rt-item{
+    display:flex;align-items:center;gap:6px;min-width:0;
+    padding:6px 7px 6px 9px;border-radius:14px;background:#fff;border:2px solid #F2E8F8;
+  }
+  .rt-item-no{flex:0 0 auto;width:20px;font-family:var(--hand);font-size:12px;color:#B7A4CC;text-align:center;}
+  .rt-item input{flex:1 1 auto;min-width:0;min-height:40px;padding:7px 10px;font-size:13px;border-radius:11px;}
+  .rt-item-del{
+    flex:0 0 auto;width:36px;height:36px;border-radius:11px;border:none;
+    background:#FBF3F6;color:#C58AA0;font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .rt-item-del:active{transform:scale(.93);}
+  .rt-reset{
+    width:100%;min-height:44px;margin-top:10px;border-radius:14px;
+    border:2px solid #E9DFF6;background:#FBF8FF;color:#7C68A6;
+    font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+    box-shadow:0 2px 0 rgba(220,208,240,.55);
+  }
+  .rt-reset:active{transform:translateY(2px);box-shadow:none;}
+  @media (max-width:359px){
+    .rt-badge{font-size:11px;padding:8px 8px;}
+    .rt-spin-btn{font-size:17.5px;min-height:52px;}
+    .rt-result-text{font-size:22px;}
+    .rt-wheel-wrap{width:min(270px,100%);}
+  }
+
 </style>
 </head>
 <body>
@@ -1828,6 +1937,54 @@
       </div>
       <ul class="allow-log shop-hist" id="shopHist"></ul>
     </div>
+  </section>
+
+  <!-- 🎡 코인룰렛 (테스트 모드 · 실제 코인·DB 무손실) -->
+  <section class="card wide roulette-card" id="rouletteCard" data-folder="roulette">
+    <div class="card-head">
+      <span class="ic" style="background:var(--lav-bg)">🎡</span>
+      <div>
+        <h2>코인룰렛</h2>
+        <p>돌리면 뭐가 나올까? 두근두근 룰렛 놀이!</p>
+      </div>
+    </div>
+
+    <div class="rt-badge" id="rouletteTestBadge">🧪 테스트 모드 · 돌려도 실제 코인은 안 바뀌어요</div>
+
+    <div class="rt-stage">
+      <div class="rt-wheel-wrap">
+        <svg class="rt-pin" viewBox="0 0 36 44" aria-hidden="true">
+          <path d="M18 42 L4.5 17 A14.5 14.5 0 1 1 31.5 17 Z" fill="#FF8F7A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="18" cy="15.5" r="5.2" fill="#FFF6E6"/>
+        </svg>
+        <canvas id="rouletteWheel" width="640" height="640" role="img" aria-label="코인 룰렛 휠"></canvas>
+      </div>
+      <button class="rt-spin-btn" id="rouletteSpin" type="button">🎡 룰렛 돌리기!</button>
+      <div class="rt-result" id="rouletteResult" hidden aria-live="polite">
+        <span class="rt-result-cap">🎉 테스트 당첨 결과</span>
+        <strong class="rt-result-text" id="rouletteResultText"></strong>
+        <span class="rt-result-sub">테스트 모드라 실제 코인은 그대로예요</span>
+      </div>
+    </div>
+
+    <div class="rt-hist-box">
+      <div class="rt-hist-head">
+        <h3>📜 최근 테스트 결과</h3>
+        <span id="rouletteHistCap"></span>
+      </div>
+      <ul class="rt-hist" id="rouletteHist" aria-live="polite"></ul>
+    </div>
+
+    <details class="rt-edit" id="rouletteEdit">
+      <summary>✏️ 칸 편집 (테스트용 · 이 기기에만 임시 저장)</summary>
+      <p class="rt-edit-note">바꿈 칸은 이 기기 브라우저에만 임시로 저장되고, 실제 가족 기록(파이어베이스)에는 아무것도 보내지 않아요.</p>
+      <form class="add-row" id="rouletteAddForm" autocomplete="off">
+        <input type="text" id="rouletteNewItem" maxlength="16" placeholder="새 칸 (예: 🍀 +4코인)">
+        <button type="submit" id="rouletteAdd" style="background:#DDD2FB;color:#6A55A8">추가</button>
+      </form>
+      <ul class="rt-items" id="rouletteItems"></ul>
+      <button class="rt-reset" id="rouletteReset" type="button">🔄 기본값 복원</button>
+    </details>
   </section>
 
   <!-- 우리집 몬스터 도감 -->
@@ -5840,7 +5997,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-21.2';
+  var BUILD = '2026-12-21.3';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
@@ -6358,12 +6515,399 @@ window.__ART__ = {
     });
   }
 
+  /* ═══════════ 🎡 코인룰렛 (테스트 모드 · 실제 코인·Firebase DB 무손실) ═══════════
+     · 칸 편집은 이 기기 브라우저(localStorage 별도 키)에만 임시 저장한다.
+     · state(familyDashboard.v1)와 Firebase에는 절대 쓰지 않는다. */
+  var RT_STORE = 'familyDashboard.rouletteItems.v1';
+  var RT_DEFAULT = ['🪙 +1코인', '😅 꽝!', '🪙 +2코인', '🔄 한 번 더!', '🪙 +1코인', '✨ +3코인', '😅 꽝!', '🎉 +5코인'];
+  var RT_MIN = 2;
+  var RT_MAX = 12;
+  var RT_SPIN_MS = 3600;
+  var RT_HIST_MAX = 10;
+  var RT_PALETTE = [
+    { bg: '#FFE3D0', ink: '#8A4B2E' },
+    { bg: '#FFF4C7', ink: '#8A6413' },
+    { bg: '#DDF5E8', ink: '#2C8069' },
+    { bg: '#E3F0FE', ink: '#2D6D95' },
+    { bg: '#FFE3EC', ink: '#A64D7A' },
+    { bg: '#EEE7FD', ink: '#6A55A8' },
+    { bg: '#FFEAD5', ink: '#8A4B2E' },
+    { bg: '#E0F6EE', ink: '#2C8069' }
+  ];
+  var rtItems = [];
+  var rtHist = [];
+  var rtSpinCount = 0;
+  var rtRot = 0;          // 휠 회전각(rad, 시계방향 +)
+  var rtWinner = -1;      // 마지막 당첨 칸 index (멈춘 뒤 강조용)
+  var rtSpinning = false;
+  var rtRaf = null;
+
+  function rtNormalize(rad) {
+    var t = 2 * Math.PI;
+    var v = rad % t;
+    return v < 0 ? v + t : v;
+  }
+
+  /* 포인터(맨 위 12시)가 가리키는 칸 — 화면 회전각(rtRot)과 항상 같은 식으로 계산한다.
+     0번 칸은 rtRot=0일 때 중심이 정확히 12시에 온다. */
+  function rtWinnerIndex(rot, n) {
+    if (!n) return -1;
+    var seg = 2 * Math.PI / n;
+    var off = rtNormalize(seg / 2 - rot);
+    return Math.floor(off / seg + 1e-9) % n;
+  }
+
+  function rtLoad() {
+    var arr = null;
+    try {
+      var raw = localStorage.getItem(RT_STORE);
+      if (raw) arr = JSON.parse(raw);
+    } catch (e) { arr = null; }
+    if (!Array.isArray(arr)) return RT_DEFAULT.slice();
+    arr = arr.filter(function (x) { return typeof x === 'string' && String(x).trim() !== ''; })
+             .map(function (x) { return String(x).trim().slice(0, 16); });
+    if (arr.length < RT_MIN) return RT_DEFAULT.slice();
+    return arr.slice(0, RT_MAX);
+  }
+
+  function rtSave() {
+    try { localStorage.setItem(RT_STORE, JSON.stringify(rtItems)); } catch (e) {}
+  }
+
+  function rtFitText(ctx, text, x, y, maxW, maxSize, minSize, color) {
+    var size = maxSize;
+    ctx.fillStyle = color;
+    ctx.font = '400 ' + size + 'px JuaHand, "Noto Sans CJK KR", "Noto Sans CJK JP", sans-serif';
+    var w = ctx.measureText(text).width;
+    if (w > maxW && w > 0) {
+      size = Math.max(minSize, Math.floor(size * maxW / w));
+      ctx.font = '400 ' + size + 'px JuaHand, "Noto Sans CJK KR", "Noto Sans CJK JP", sans-serif';
+    }
+    ctx.fillText(text, x, y, maxW);
+  }
+
+  function rtDraw() {
+    var cv = document.getElementById('rouletteWheel');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var cx = W / 2, cy = H / 2;
+    var R = 286;
+    var n = rtItems.length;
+    if (!n) return;
+    var seg = 2 * Math.PI / n;
+    cv.dataset.count = String(n);
+    cv.dataset.rot = String(rtRot);
+    ctx.clearRect(0, 0, W, H);
+
+    /* 바깥 링 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, 306, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFF3E4';
+    ctx.fill();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = '#FFD7BA';
+    ctx.stroke();
+
+    /* 칸 조각 — 파스텔 색 번갈아 */
+    for (var i = 0; i < n; i++) {
+      var col = RT_PALETTE[i % RT_PALETTE.length];
+      var start = -Math.PI / 2 - seg / 2 + i * seg + rtRot;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, start, start + seg);
+      ctx.closePath();
+      ctx.fillStyle = col.bg;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+    }
+
+    /* 당첨 칸 강조 (멈춘 뒤) */
+    if (rtWinner >= 0 && rtWinner < n && !rtSpinning) {
+      var ws = -Math.PI / 2 - seg / 2 + rtWinner * seg + rtRot;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R - 3, ws, ws + seg);
+      ctx.closePath();
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = '#FF9F6B';
+      ctx.stroke();
+    }
+
+    /* 각 칸 글씨 (이모지 줄 + 글자 줄) */
+    for (var j = 0; j < n; j++) {
+      var c = RT_PALETTE[j % RT_PALETTE.length];
+      var mid = -Math.PI / 2 + j * seg + rtRot;
+      var label = String(rtItems[j] || '');
+      var parts = label.split(/\s+/).filter(function (s) { return s !== ''; });
+      var head = parts.length > 1 ? parts[0] : '';
+      var body = parts.length > 1 ? parts.slice(1).join(' ') : (parts[0] || '');
+      var chordAt = function (r) { return 2 * r * Math.sin(seg / 2) * 0.90; };
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (head) {
+        var hr = R * 0.80;
+        ctx.font = '400 35px "Noto Color Emoji", "Noto Sans CJK KR", sans-serif';
+        ctx.fillStyle = c.ink;
+        ctx.fillText(head, hr, 0, Math.max(36, chordAt(hr)));
+        rtFitText(ctx, body, R * 0.56, 0, Math.max(38, chordAt(R * 0.56)), 32, 12, c.ink);
+      } else {
+        rtFitText(ctx, body, R * 0.66, 0, Math.max(38, chordAt(R * 0.66)), 33, 12, c.ink);
+      }
+      ctx.restore();
+    }
+
+    /* 가운데 허브 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#FFE0C6';
+    ctx.stroke();
+    ctx.font = '400 42px "Noto Color Emoji", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🪙', cx, cy + 2);
+  }
+
+  function rtRenderItems() {
+    var ul = document.getElementById('rouletteItems');
+    if (!ul) return;
+    clear(ul);
+    rtItems.forEach(function (t, i) {
+      var inp = h('input', {
+        type: 'text', maxlength: '16',
+        dataset: { rtIdx: String(i) },
+        'aria-label': '룰렛 ' + (i + 1) + '번 칸 글자'
+      });
+      inp.value = t;
+      ul.appendChild(h('li', { class: 'rt-item' }, [
+        h('span', { class: 'rt-item-no', text: String(i + 1) }),
+        inp,
+        h('button', {
+          class: 'rt-item-del', type: 'button',
+          dataset: { rtDel: String(i) },
+          'aria-label': (i + 1) + '번 칸 삭제', text: '✕'
+        })
+      ]));
+    });
+  }
+
+  function rtRenderHist() {
+    var ul = document.getElementById('rouletteHist');
+    var cap = document.getElementById('rouletteHistCap');
+    if (!ul) return;
+    clear(ul);
+    if (cap) cap.textContent = rtHist.length ? ('총 ' + rtSpinCount + '번 · 최근 ' + rtHist.length + '개') : '';
+    if (!rtHist.length) {
+      ul.appendChild(h('li', { class: 'rt-hist-empty', text: '아직 돌린 기록이 없어요 · 한 번 돌려 보세요 🎡' }));
+      return;
+    }
+    rtHist.forEach(function (r) {
+      ul.appendChild(h('li', { dataset: { idx: String(r.idx) } }, [
+        h('span', { class: 'rt-hist-no', text: '#' + r.no }),
+        h('span', { class: 'rt-hist-tx', text: r.text }),
+        h('span', { class: 'rt-hist-at', text: r.at })
+      ]));
+    });
+  }
+
+  function rtHideResult() {
+    rtWinner = -1;
+    var res = document.getElementById('rouletteResult');
+    if (res) res.hidden = true;
+  }
+
+  function rtSetItems(arr, persist) {
+    rtItems = arr.slice(0, RT_MAX);
+    if (persist) rtSave();
+    rtHideResult();
+    rtRenderItems();
+    rtDraw();
+  }
+
+  function rtSpin() {
+    if (rtSpinning) return;
+    var n = rtItems.length;
+    if (n < RT_MIN) { toast('룰렛 칸이 너무 적어요'); return; }
+    rtSpinning = true;
+    rtHideResult();
+    var btn = document.getElementById('rouletteSpin');
+    if (btn) { btn.disabled = true; btn.textContent = '🌀 룰렛 도는 중…'; }
+    var cv = document.getElementById('rouletteWheel');
+    if (cv) { cv.dataset.spinning = '1'; cv.dataset.winner = ''; }
+
+    var seg = 2 * Math.PI / n;
+    var w = Math.floor(Math.random() * n);                 // 먼저 당첨 칸을 정하고
+    var f = 0.22 + Math.random() * 0.56;                    // 칸 가운데 쪽(양끝에서 22% 이상 떨어짐)
+    var turns = 5 + Math.floor(Math.random() * 2);          // 5~6바퀴
+    var startRot = rtRot;
+    var targetMod = rtNormalize((0.5 - w - f) * seg);
+    var delta = rtNormalize(targetMod - rtNormalize(startRot));
+    var endRot = startRot + delta + turns * 2 * Math.PI;    // 포인터가 정확히 w번 칸을 가리키는 각도
+    var A = 0.14;                                           // 앞 14%는 가속, 나머지는 감속
+    var t0 = null;
+    rtDraw();
+
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / RT_SPIN_MS);
+      var e;
+      if (t < A) {
+        e = (t * t) / A;                                  // 0 -> A (가속)
+      } else {
+        var u = (t - A) / (1 - A);
+        e = A + (1 - A) * (2 * u - u * u);                // A -> 1 (감속, 속도가 이어짐)
+      }
+      rtRot = startRot + (endRot - startRot) * e;
+      rtDraw();
+      if (t < 1) {
+        rtRaf = requestAnimationFrame(frame);
+      } else {
+        rtRot = endRot;
+        rtFinish();
+      }
+    }
+    rtRaf = requestAnimationFrame(frame);
+  }
+
+  function rtFinish() {
+    rtSpinning = false;
+    rtRot = rtNormalize(rtRot);
+    var n = rtItems.length;
+    /* 결과는 언제나 실제 포인터가 가리키는 칸에서 다시 계산한다 */
+    var w = rtWinnerIndex(rtRot, n);
+    rtWinner = w;
+    var text = rtItems[w];
+    var cv = document.getElementById('rouletteWheel');
+    if (cv) {
+      cv.dataset.rot = String(rtRot);
+      cv.dataset.winner = String(w);
+      cv.dataset.spinning = '0';
+    }
+    var res = document.getElementById('rouletteResult');
+    var tx = document.getElementById('rouletteResultText');
+    if (tx) tx.textContent = text;
+    if (res) {
+      res.hidden = false;
+      res.dataset.index = String(w);
+      res.dataset.text = text;
+      res.style.animation = 'none';
+      void res.offsetWidth;
+      res.style.animation = '';
+    }
+    var btn = document.getElementById('rouletteSpin');
+    if (btn) { btn.disabled = false; btn.textContent = '🎡 룰렛 돌리기!'; }
+
+    /* 테스트 기록 — 이 화면 메모리에만 남긴다 (새로고침하면 초기화) */
+    rtSpinCount += 1;
+    var now = new Date();
+    rtHist.unshift({
+      no: rtSpinCount,
+      text: text,
+      idx: w,
+      at: pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds())
+    });
+    if (rtHist.length > RT_HIST_MAX) rtHist.length = RT_HIST_MAX;
+    rtRenderHist();
+    rtDraw();
+  }
+
+  function initRoulette() {
+    var card = document.getElementById('rouletteCard');
+    if (!card) return;
+    rtItems = rtLoad();
+    rtRenderItems();
+    rtRenderHist();
+    rtDraw();
+    if (document.fonts && document.fonts.ready) {
+      try { document.fonts.ready.then(function () { rtDraw(); }); } catch (e) {}
+    }
+
+    var spinBtn = document.getElementById('rouletteSpin');
+    if (spinBtn) spinBtn.addEventListener('click', rtSpin);
+
+    var form = document.getElementById('rouletteAddForm');
+    if (form) form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (rtSpinning) { toast('룰렛이 도는 중에는 칸을 바꿀 수 없어요'); return; }
+      var inp = document.getElementById('rouletteNewItem');
+      var v = inp ? String(inp.value || '').trim().slice(0, 16) : '';
+      if (!v) { if (inp) inp.focus(); return; }
+      if (rtItems.length >= RT_MAX) { toast('칸은 최대 ' + RT_MAX + '개까지 넣을 수 있어요'); return; }
+      var next = rtItems.slice();
+      next.push(v);
+      rtSetItems(next, true);
+      if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+      toast('룰렛 칸을 추가했어요');
+    });
+
+    var list = document.getElementById('rouletteItems');
+    if (list) {
+      list.addEventListener('input', function (ev) {
+        var inp = ev.target.closest ? ev.target.closest('input[data-rt-idx]') : null;
+        if (!inp) return;
+        if (rtSpinning) {
+          inp.value = rtItems[parseInt(inp.dataset.rtIdx, 10)] || '';
+          toast('룰렛이 도는 중에는 칸을 바꿀 수 없어요');
+          return;
+        }
+        var i = parseInt(inp.dataset.rtIdx, 10);
+        if (!(i >= 0 && i < rtItems.length)) return;
+        rtItems[i] = String(inp.value || '').slice(0, 16);
+        rtHideResult();
+        rtDraw();
+      });
+      list.addEventListener('change', function (ev) {
+        var inp = ev.target.closest ? ev.target.closest('input[data-rt-idx]') : null;
+        if (!inp) return;
+        if (rtSpinning) return;
+        var i = parseInt(inp.dataset.rtIdx, 10);
+        if (!(i >= 0 && i < rtItems.length)) return;
+        var v = String(inp.value || '').trim().slice(0, 16);
+        if (!v) v = RT_DEFAULT[i % RT_DEFAULT.length];
+        inp.value = v;
+        rtItems[i] = v;
+        rtSave();
+        rtHideResult();
+        rtDraw();
+      });
+      list.addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('[data-rt-del]') : null;
+        if (!btn) return;
+        if (rtSpinning) { toast('룰렛이 도는 중에는 칸을 바꿀 수 없어요'); return; }
+        if (rtItems.length <= RT_MIN) { toast('칸은 최소 ' + RT_MIN + '개는 있어야 해요'); return; }
+        var i = parseInt(btn.dataset.rtDel, 10);
+        if (!(i >= 0 && i < rtItems.length)) return;
+        var next = rtItems.slice();
+        next.splice(i, 1);
+        rtSetItems(next, true);
+        toast('룰렛 칸을 지웠어요');
+      });
+    }
+
+    var resetBtn = document.getElementById('rouletteReset');
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      if (rtSpinning) { toast('룰렛이 도는 중에는 칸을 바꿀 수 없어요'); return; }
+      try { localStorage.removeItem(RT_STORE); } catch (e) {}
+      rtSetItems(RT_DEFAULT.slice(), false);
+      toast('기본 칸 8개로 되돌렸어요 🔄');
+    });
+  }
+
   /* ═══════════ 분류 폴더 (상단 탭) ═══════════ */
   var FOLDERS = [
     { key: 'all', icon: '📋', label: '전체', ids: null },
     { key: 'today', icon: '🏠', label: '오늘 루틴', ids: ['kid-eunwoo', 'kid-dayun', 'missionCard'] },
     { key: 'shop', icon: '🎁', label: '코인상점', ids: ['shopCard'] },
     { key: 'coinhistory', icon: '🧾', label: '코인내역', ids: ['coinHistoryCard'] },
+    { key: 'roulette', icon: '🎡', label: '코인룰렛', ids: ['rouletteCard'] },
     { key: 'dex', icon: '📖', label: '포켓몬 도감', ids: ['dexCard'] },
     { key: 'care', icon: '🦎', label: '도마뱀·수업', ids: ['geoCard', 'classCard'] },
     { key: 'memo', icon: '📝', label: '메모·톡', ids: ['listCard', 'chatCard'] }
@@ -6435,6 +6979,7 @@ window.__ART__ = {
     bind();
     bindSyncUI();
     renderAll();
+    initRoulette();
     renderSyncBadge();
     if (!storageOK) toast('브라우저 저장소를 쓸 수 없어 기록이 유지되지 않을 수 있어요');
     bootSync();
