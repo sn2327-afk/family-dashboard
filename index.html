@@ -1412,6 +1412,18 @@
     box-shadow:0 2px 0 rgba(240,224,208,.55);
   }
   .coin-hist-more button:active{transform:translateY(2px);box-shadow:none;}
+
+  /* 🧾 코인내역 카드 — 받은 내역 · 교환 내역을 상점에서 분리 */
+  .coin-history-card{
+    background:
+      radial-gradient(circle at 100% 0%, #FFF7DF 0%, rgba(255,247,223,0) 55%),
+      radial-gradient(circle at 0% 100%, #EFFAF4 0%, rgba(239,250,244,0) 60%),
+      linear-gradient(170deg,#FFFDFA,#FFF9F3);
+    border-color:#F4E7D6;
+  }
+  .coin-history-card .coin-hist-head{margin-top:4px;}
+  .coin-history-card .shop-hist-head{margin-top:4px;}
+  .coin-hist-block + .coin-hist-block{margin-top:16px;padding-top:14px;border-top:2px dashed #F3E2CC;}
   .cost-in{max-width:78px;text-align:right;}
   .m-row .m-cost{
     flex:0 0 auto;width:64px;min-height:38px;text-align:right;
@@ -1769,7 +1781,7 @@
     </div>
     <div class="shop-chooser" id="shopChooser" aria-label="교환할 사람 고르기"></div>
     <div class="shop-grid" id="shopGrid"></div>
-    <p class="shop-note">💡 위에서 누구 코인으로 바꿀지 고르고, [교환하기]를 누르면 코인이 빠지고 내역에 이름이 남아요.</p>
+    <p class="shop-note">💡 위에서 누구 코인으로 바꿀지 고르고, [교환하기]를 누르면 코인이 빠지고 🧾 코인내역에 이름이 남아요.</p>
 
     <details class="settings" id="shopManage">
       <summary>⚙️ 상점 메뉴·코인 개수 설정</summary>
@@ -1780,27 +1792,42 @@
       </form>
       <ul class="m-list" id="shopList"></ul>
     </details>
+  </section>
 
-    <div class="coin-hist-head">
-      <h3>🪙 코인 받은 내역</h3>
-      <span id="coinHistCap"></span>
-    </div>
-    <div class="coin-hist-filter" id="coinHistFilter" role="group" aria-label="코인 받은 내역 사람별 보기">
-      <button class="ch-chip on" type="button" data-hist-kid="all" aria-pressed="true">전체</button>
-      <button class="ch-chip" type="button" data-hist-kid="eunwoo" aria-pressed="false">👦 은우</button>
-      <button class="ch-chip" type="button" data-hist-kid="dayun" aria-pressed="false">👧 다윤</button>
-      <button class="ch-chip" type="button" data-hist-kid="somin" aria-pressed="false">👨 소민</button>
-    </div>
-    <ul class="coin-hist-list" id="coinHist" aria-live="polite"></ul>
-    <div class="coin-hist-more" id="coinHistMoreWrap" hidden>
-      <button type="button" id="coinHistMore">더 보기</button>
+  <!-- 🧾 코인내역 (받은 내역 · 교환 내역) -->
+  <section class="card wide shop-card coin-history-card" id="coinHistoryCard" data-folder="coinhistory">
+    <div class="card-head">
+      <span class="ic" style="background:var(--mint-bg)">🧾</span>
+      <div>
+        <h2>코인내역</h2>
+        <p>누가 어떤 걸로 받았는지 · 무엇으로 바꿨는지 한눈에 봐요</p>
+      </div>
     </div>
 
-    <div class="shop-hist-head">
-      <h3>🧾 교환 내역</h3>
-      <span id="shopHistCap"></span>
+    <div class="coin-hist-block">
+      <div class="coin-hist-head">
+        <h3>🪙 코인 받은 내역</h3>
+        <span id="coinHistCap"></span>
+      </div>
+      <div class="coin-hist-filter" id="coinHistFilter" role="group" aria-label="코인 받은 내역 사람별 보기">
+        <button class="ch-chip on" type="button" data-hist-kid="all" aria-pressed="true">전체</button>
+        <button class="ch-chip" type="button" data-hist-kid="eunwoo" aria-pressed="false">👦 은우</button>
+        <button class="ch-chip" type="button" data-hist-kid="dayun" aria-pressed="false">👧 다윤</button>
+        <button class="ch-chip" type="button" data-hist-kid="somin" aria-pressed="false">👨 소민</button>
+      </div>
+      <ul class="coin-hist-list" id="coinHist" aria-live="polite"></ul>
+      <div class="coin-hist-more" id="coinHistMoreWrap" hidden>
+        <button type="button" id="coinHistMore">더 보기</button>
+      </div>
     </div>
-    <ul class="allow-log shop-hist" id="shopHist"></ul>
+
+    <div class="coin-hist-block">
+      <div class="shop-hist-head">
+        <h3>🧾 먹거리 교환 내역</h3>
+        <span id="shopHistCap"></span>
+      </div>
+      <ul class="allow-log shop-hist" id="shopHist"></ul>
+    </div>
   </section>
 
   <!-- 우리집 몬스터 도감 -->
@@ -5813,7 +5840,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-21.1';
+  var BUILD = '2026-12-21.2';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
@@ -6336,6 +6363,7 @@ window.__ART__ = {
     { key: 'all', icon: '📋', label: '전체', ids: null },
     { key: 'today', icon: '🏠', label: '오늘 루틴', ids: ['kid-eunwoo', 'kid-dayun', 'missionCard'] },
     { key: 'shop', icon: '🎁', label: '코인상점', ids: ['shopCard'] },
+    { key: 'coinhistory', icon: '🧾', label: '코인내역', ids: ['coinHistoryCard'] },
     { key: 'dex', icon: '📖', label: '포켓몬 도감', ids: ['dexCard'] },
     { key: 'care', icon: '🦎', label: '도마뱀·수업', ids: ['geoCard', 'classCard'] },
     { key: 'memo', icon: '📝', label: '메모·톡', ids: ['listCard', 'chatCard'] }
