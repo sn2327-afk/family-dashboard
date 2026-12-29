@@ -1794,6 +1794,250 @@
     .rt-wheel-wrap{width:min(270px,100%);}
   }
 
+  /* ───────── 🐹 두더지잡기 (테스트 모드) ───────── */
+  .whack-card{
+    background:
+      radial-gradient(circle at 100% 0%, #EAF9F1 0%, rgba(234,249,241,0) 55%),
+      radial-gradient(circle at 0% 100%, #FFF2E0 0%, rgba(255,242,224,0) 58%),
+      linear-gradient(170deg,#FFFDFB,#FFF9F4);
+    border-color:#F1EADF;
+  }
+  .wh-badge{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    margin:0 0 4px;padding:9px 10px;border-radius:15px;text-align:center;
+    background:linear-gradient(120deg,#EEFBF4,#FFF8E4);
+    border:2px dashed #B8E4D0;
+    font-size:12px;font-weight:800;color:#2C8069;letter-spacing:-.3px;line-height:1.35;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wh-setup{display:grid;gap:8px;margin-top:10px;}
+  .wh-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
+  .wh-label{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#A1908A;letter-spacing:-.2px;}
+  .wh-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0;}
+  .wh-chip{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:38px;padding:7px 12px;border-radius:999px;border:2px solid #F4E8DC;
+    background:#FFFDF9;color:#8C7A6E;font:inherit;font-size:12.5px;font-weight:800;
+    cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+    transition:transform .1s,background .15s,border-color .15s;
+  }
+  .wh-chip:active{transform:scale(.96);}
+  .wh-chip.on{background:#FFE6CF;border-color:#FFC79C;color:#9A5327;box-shadow:0 2px 0 rgba(240,190,150,.6);}
+  .wh-chip:focus-visible{outline:3px solid #FFC98A;outline-offset:2px;}
+  .wh-sound{
+    margin-left:auto;flex:0 0 auto;min-width:40px;height:38px;padding:0 8px;border-radius:999px;
+    border:2px solid #F4E8DC;background:#FFFDF9;font-size:16px;line-height:1;cursor:pointer;
+    touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  }
+  .wh-sound:active{transform:scale(.94);}
+  .wh-hud{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+    max-width:460px;margin:12px auto 0;
+  }
+  .wh-stat{
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:8px 3px;border-radius:15px;background:#FFFDF9;border:2px solid #F6E9DB;
+  }
+  .wh-stat-k{font-size:10px;font-weight:800;color:#B39C8A;white-space:nowrap;letter-spacing:-.3px;}
+  .wh-stat strong{
+    font-family:var(--hand);font-weight:400;font-size:19px;color:#6B4E37;
+    line-height:1.15;white-space:nowrap;
+  }
+  .wh-stat strong.pop{animation:whStatPop .26s ease;}
+  @keyframes whStatPop{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+  .wh-stat.time-low strong{color:#E2664E;}
+  .wh-board-wrap{position:relative;max-width:420px;margin:12px auto 0;}
+  .wh-board{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    padding:10px;border-radius:22px;
+    background:linear-gradient(160deg,#F4FBF2,#EAF6E4 55%,#DEF0D8);
+    border:2px solid #D8ECD2;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.8);
+    transition:box-shadow .3s ease;
+  }
+  .wh-board.rush{box-shadow:inset 0 2px 0 rgba(255,255,255,.8), 0 0 0 3px rgba(255,190,120,.55);}
+  .wh-hole{
+    position:relative;aspect-ratio:1/1;min-width:0;padding:0;overflow:hidden;
+    border:2px solid #D9EED1;border-radius:18px;
+    background:linear-gradient(180deg,#FBFFFA,#EAF6E2);
+    box-shadow:0 3px 0 #CDE5C5;
+    cursor:pointer;font:inherit;outline:none;
+    touch-action:manipulation;-webkit-user-select:none;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wh-hole:focus-visible{box-shadow:0 0 0 3px #FFC98A;}
+  .wh-hole:active{transform:translateY(1px);}
+  .wh-hole-art{
+    position:absolute;left:8%;right:8%;bottom:8%;height:30%;border-radius:50%;z-index:1;
+    background:radial-gradient(ellipse at 50% 35%, #8A6A4E 0%, #6F5238 55%, #5C4430 100%);
+    box-shadow:inset 0 4px 8px rgba(40,25,15,.45), 0 2px 0 rgba(255,255,255,.6);
+    pointer-events:none;
+  }
+  .wh-hole-lip{
+    position:absolute;left:10%;right:10%;bottom:7%;height:14%;border-radius:50%;z-index:3;
+    background:linear-gradient(180deg,#7C5C41,#64482F);
+    box-shadow:0 2px 0 rgba(255,255,255,.5);
+    pointer-events:none;
+  }
+  .wh-mole{
+    position:absolute;left:50%;bottom:17%;width:80%;aspect-ratio:1/1;z-index:2;
+    display:flex;align-items:center;justify-content:center;
+    transform:translate(-50%,80%) scale(.86);opacity:0;pointer-events:none;
+    transition:transform .17s cubic-bezier(.34,1.56,.64,1), opacity .12s ease;
+    will-change:transform;
+  }
+  .wh-hole.up .wh-mole{transform:translate(-50%,0) scale(1);opacity:1;}
+  .wh-pic{
+    width:100%;height:100%;object-fit:contain;pointer-events:none;
+    -webkit-user-drag:none;user-select:none;
+    filter:drop-shadow(0 3px 3px rgba(120,90,70,.25));
+  }
+  .wh-fallback{
+    font-size:clamp(26px,9vw,40px);line-height:1;pointer-events:none;
+    filter:drop-shadow(0 3px 3px rgba(120,90,70,.22));
+  }
+  .wh-bomb-badge{
+    position:absolute;right:-2px;top:-2px;line-height:1;pointer-events:none;
+    font-size:clamp(16px,5.5vw,22px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));
+  }
+  .wh-hole.bonus{
+    background:linear-gradient(180deg,#FFFCEB,#FFF3C4);border-color:#FFE08A;
+    box-shadow:0 3px 0 #F3D77E, 0 0 18px rgba(255,214,77,.55);
+  }
+  .wh-hole.bonus .wh-hole-art{
+    box-shadow:inset 0 4px 8px rgba(40,25,15,.45), 0 0 0 3px #FFD94D, 0 0 16px rgba(255,214,77,.9);
+  }
+  .wh-hole.bonus .wh-mole{filter:drop-shadow(0 0 9px #FFD24D) drop-shadow(0 0 4px #FFF1B8);}
+  .wh-hole.bonus::after{
+    content:'✨';position:absolute;right:6%;top:5%;font-size:14px;z-index:4;pointer-events:none;
+    animation:whSparkle .7s ease-in-out infinite alternate;
+  }
+  @keyframes whSparkle{from{transform:scale(.8) rotate(-10deg);opacity:.6}to{transform:scale(1.15) rotate(10deg);opacity:1}}
+  .wh-hole.bomb{
+    background:linear-gradient(180deg,#FFF2F0,#FFE1DC);border-color:#FFC4B8;
+    box-shadow:0 3px 0 #F5B4A8;
+  }
+  .wh-hole.bomb .wh-hole-art{background:radial-gradient(ellipse at 50% 35%, #7A5B52 0%, #5D423A 60%, #47312B 100%);}
+  .wh-hole.hit .wh-mole{animation:whSquash .26s ease forwards;}
+  @keyframes whSquash{
+    0%{transform:translate(-50%,0) scale(1,1);opacity:1}
+    35%{transform:translate(-50%,8%) scale(1.22,.68);opacity:1}
+    100%{transform:translate(-50%,44%) scale(1.05,.5);opacity:0}
+  }
+  .wh-pop{
+    position:absolute;left:50%;top:13%;z-index:5;pointer-events:none;white-space:nowrap;line-height:1;
+    font-family:var(--hand);font-size:20px;color:#E0794B;opacity:0;
+    transform:translateX(-50%) translateY(6px) scale(.7);
+    text-shadow:0 2px 0 #FFFFFF, 0 0 6px rgba(255,255,255,.9);
+  }
+  .wh-pop.show{animation:whPop .62s ease-out forwards;}
+  .wh-pop.gold{color:#D69A00;font-size:23px;}
+  .wh-pop.bad{color:#D9534F;}
+  @keyframes whPop{
+    0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.7)}
+    25%{opacity:1;transform:translateX(-50%) translateY(-2px) scale(1.15)}
+    70%{opacity:1}
+    100%{opacity:0;transform:translateX(-50%) translateY(-26px) scale(1)}
+  }
+  .wh-combo-badge{
+    position:absolute;left:50%;top:-11px;z-index:6;pointer-events:none;white-space:nowrap;
+    transform:translateX(-50%) rotate(-3deg);padding:5px 13px;border-radius:999px;
+    background:linear-gradient(180deg,#FFE39A,#FFC76B);color:#7A4E12;
+    font-family:var(--hand);font-size:15px;box-shadow:0 3px 0 #E9AE55;
+    animation:whComboPop .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes whComboPop{0%{transform:translateX(-50%) rotate(-3deg) scale(.6);opacity:0}100%{transform:translateX(-50%) rotate(-3deg) scale(1);opacity:1}}
+  .wh-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;}
+  .wh-start-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:min(302px,100%);min-height:56px;padding:12px 16px;border:none;border-radius:18px;
+    background:linear-gradient(180deg,#C9F2DC,#9EE6C1);color:#1F6B52;
+    font-family:var(--hand);font-weight:400;font-size:19px;letter-spacing:-.2px;
+    box-shadow:0 4px 0 #86D3AE;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+    transition:transform .1s,box-shadow .1s;
+  }
+  .wh-start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #86D3AE;}
+  .wh-start-btn:focus-visible{outline:3px solid #FFC98A;outline-offset:2px;}
+  .wh-stop-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:min(302px,100%);min-height:50px;padding:10px 16px;border:2px solid #F6D9C8;border-radius:18px;
+    background:#FFF6F0;color:#A26A4B;font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+    touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  }
+  .wh-stop-btn:active{transform:translateY(2px);}
+  .wh-result{
+    width:100%;max-width:420px;margin:14px auto 0;padding:13px 12px 13px;border-radius:20px;text-align:center;
+    background:linear-gradient(160deg,#FFF7DC,#FFEAF2 60%,#EEF6FF);
+    border:3px dashed #FFC99A;
+    box-shadow:0 4px 0 rgba(255,220,180,.55), 0 10px 22px rgba(240,180,150,.18);
+    animation:rtPop .38s cubic-bezier(.34,1.5,.5,1);
+  }
+  .wh-result[hidden]{display:none !important;}
+  .wh-result-cap{display:block;font-size:11.5px;font-weight:800;color:#B4803C;letter-spacing:-.2px;}
+  .wh-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 9px;}
+  .wh-result-grid > div{
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:6px 4px;border-radius:13px;background:rgba(255,255,255,.72);border:1.5px solid #F8E7D6;
+  }
+  .wh-result-grid span{font-size:10px;font-weight:800;color:#B39C8A;}
+  .wh-result-grid strong{font-family:var(--hand);font-weight:400;font-size:18px;color:#6B4E37;white-space:nowrap;}
+  .wh-result-coin{
+    display:inline-block;padding:7px 14px;border-radius:999px;
+    background:linear-gradient(180deg,#FFE9A6,#FFD489);color:#7A5712;
+    font-family:var(--hand);font-weight:400;font-size:19px;line-height:1.25;
+    word-break:keep-all;overflow-wrap:anywhere;max-width:100%;
+  }
+  .wh-result-coin.zero{background:#F3EEEA;color:#9A8B80;}
+  .wh-result-sub{display:block;margin-top:5px;font-size:10.5px;font-weight:700;color:#A1908A;letter-spacing:-.2px;}
+  .wh-again-btn{
+    width:100%;min-height:50px;margin-top:11px;padding:10px 14px;border:none;border-radius:16px;
+    background:linear-gradient(180deg,#FFE3EC,#FFC4D6);color:#9A4466;
+    font-family:var(--hand);font-weight:400;font-size:18px;
+    box-shadow:0 4px 0 #F0A9C1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  }
+  .wh-again-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #F0A9C1;}
+  .wh-best-box,.wh-hist-box{max-width:460px;margin:16px auto 0;min-width:0;}
+  .wh-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;}
+  .wh-sec-head h3{margin:0;font-family:var(--hand);font-weight:400;font-size:15px;color:#8A6A4E;}
+  .wh-sec-head span{font-size:11px;font-weight:800;color:#BCA88F;white-space:nowrap;}
+  .wh-best-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .wh-best-item{
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:8px 4px;border-radius:14px;background:#FFFDF9;border:2px solid #F6EAF3;
+  }
+  .wh-best-item.on{border-color:#FFD08A;background:#FFF8E8;box-shadow:0 2px 0 rgba(240,200,140,.5);}
+  .wh-best-item span{font-size:11px;font-weight:800;color:#A1908A;white-space:nowrap;}
+  .wh-best-item strong{font-family:var(--hand);font-weight:400;font-size:17px;color:#6B4E37;white-space:nowrap;}
+  .wh-best-item strong.none{color:#C9B8AB;font-size:13px;}
+  .wh-hist{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+  .wh-hist li{
+    display:flex;align-items:center;gap:6px;min-width:0;
+    padding:7px 10px;border-radius:13px;background:#FFFDF9;border:1.5px solid #F6EAF3;
+    font-size:12px;font-weight:800;color:#7A6252;
+  }
+  .wh-hist li.wh-hist-empty{
+    display:block;padding:13px 10px;text-align:center;font-size:11.5px;font-weight:700;
+    color:#B09A86;background:#FFFAF4;border:2px dashed #F1E4D8;border-radius:15px;
+  }
+  .wh-hist-who{flex:0 0 auto;font-size:11px;color:#9A7F6A;white-space:nowrap;}
+  .wh-hist-tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B5445;}
+  .wh-hist-coin{flex:0 0 auto;font-size:11px;font-weight:800;color:#B4803C;white-space:nowrap;}
+  .wh-hist-at{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#B3A192;white-space:nowrap;}
+  .wh-clear{
+    display:block;margin:9px auto 0;min-height:40px;padding:8px 14px;border-radius:13px;
+    border:2px solid #F1E4D8;background:#FFFAF4;color:#A08874;font:inherit;font-size:12px;font-weight:800;
+    cursor:pointer;touch-action:manipulation;
+  }
+  .wh-clear:active{transform:translateY(1px);}
+  @media (max-width:359px){
+    .wh-badge{font-size:11px;padding:8px 8px;}
+    .wh-stat-k{font-size:9px;}
+    .wh-stat strong{font-size:17px;}
+    .wh-board{gap:6px;padding:8px;}
+    .wh-start-btn,.wh-again-btn{font-size:17.5px;min-height:52px;}
+    .wh-result-coin{font-size:17px;}
+  }
+
 </style>
 </head>
 <body>
@@ -1985,6 +2229,86 @@
       <ul class="rt-items" id="rouletteItems"></ul>
       <button class="rt-reset" id="rouletteReset" type="button">🔄 기본값 복원</button>
     </details>
+  </section>
+
+  <!-- 🐹 두더지잡기 (테스트 모드 · 실제 코인·DB 무손실) -->
+  <section class="card wide whack-card" id="whackCard" data-folder="whack">
+    <div class="card-head">
+      <span class="ic" style="background:var(--mint-bg)">🐹</span>
+      <div>
+        <h2>두더지잡기</h2>
+        <p>30초 안에 귀여운 포켓몬을 콕콕! 폭탄은 피해요</p>
+      </div>
+    </div>
+
+    <div class="wh-badge" id="whackTestBadge">🧪 테스트 모드 · 잡아도 실제 코인은 안 바뀌어요</div>
+
+    <div class="wh-setup">
+      <div class="wh-row">
+        <span class="wh-label">누가 하나요?</span>
+        <div class="wh-chips" id="whackPlayers" role="group" aria-label="플레이어 선택">
+          <button class="wh-chip on" type="button" data-wh-who="eunwoo" aria-pressed="true">👦 은우</button>
+          <button class="wh-chip" type="button" data-wh-who="dayun" aria-pressed="false">👧 다윤</button>
+          <button class="wh-chip" type="button" data-wh-who="somin" aria-pressed="false">👨 소민</button>
+        </div>
+      </div>
+      <div class="wh-row">
+        <span class="wh-label">난이도</span>
+        <div class="wh-chips" id="whackDiff" role="group" aria-label="난이도 선택">
+          <button class="wh-chip" type="button" data-wh-diff="easy" aria-pressed="false">쉬움</button>
+          <button class="wh-chip on" type="button" data-wh-diff="normal" aria-pressed="true">보통</button>
+          <button class="wh-chip" type="button" data-wh-diff="hard" aria-pressed="false">어려움</button>
+        </div>
+        <button class="wh-sound" id="whackSound" type="button" aria-pressed="true" aria-label="효과음 끄기">🔊</button>
+      </div>
+    </div>
+
+    <div class="wh-hud" id="whackHud">
+      <div class="wh-stat"><span class="wh-stat-k">⏱ 남은 시간</span><strong id="whackTime">30s</strong></div>
+      <div class="wh-stat"><span class="wh-stat-k">⭐ 점수</span><strong id="whackScore">0점</strong></div>
+      <div class="wh-stat"><span class="wh-stat-k">🔥 콤보</span><strong id="whackCombo">0</strong></div>
+      <div class="wh-stat"><span class="wh-stat-k">🏆 최고 기록</span><strong id="whackBest">0점</strong></div>
+    </div>
+
+    <div class="wh-board-wrap">
+      <div class="wh-board" id="whackBoard" role="group" aria-label="두더지잡기 3x3 판"></div>
+      <div class="wh-combo-badge" id="whackComboBadge" hidden aria-live="polite">🔥 2콤보!</div>
+    </div>
+
+    <div class="wh-actions">
+      <button class="wh-start-btn" id="whackStart" type="button">▶️ 시작하기</button>
+      <button class="wh-stop-btn" id="whackStop" type="button" hidden>⏹ 그만하기</button>
+    </div>
+
+    <div class="wh-result" id="whackResult" hidden aria-live="polite">
+      <span class="wh-result-cap">🎯 이번 판 결과</span>
+      <div class="wh-result-grid">
+        <div><span>점수</span><strong id="whackResScore">0점</strong></div>
+        <div><span>잡은 마리수</span><strong id="whackResCaught">0마리</strong></div>
+        <div><span>폭탄 터치</span><strong id="whackResBombs">0번</strong></div>
+        <div><span>최대 콤보</span><strong id="whackResMaxCombo">0</strong></div>
+      </div>
+      <div class="wh-result-coin" id="whackResCoin">아쉬워요! 0코인 (목표 20점)</div>
+      <span class="wh-result-sub">테스트 모드라 실제 코인은 그대로예요</span>
+      <button class="wh-again-btn" id="whackAgain" type="button">🔁 한 판 더!</button>
+    </div>
+
+    <div class="wh-best-box">
+      <div class="wh-sec-head">
+        <h3>🏆 가족 최고 기록 (테스트)</h3>
+        <span>이 기기에만 저장</span>
+      </div>
+      <div class="wh-best-strip" id="whackBestStrip"></div>
+    </div>
+
+    <div class="wh-hist-box">
+      <div class="wh-sec-head">
+        <h3>🕒 최근 테스트 기록</h3>
+        <span id="whackHistCap"></span>
+      </div>
+      <ul class="wh-hist" id="whackHist" aria-live="polite"></ul>
+      <button class="wh-clear" id="whackClear" type="button">🧹 기록 지우기</button>
+    </div>
   </section>
 
   <!-- 우리집 몬스터 도감 -->
@@ -5997,7 +6321,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-21.3';
+  var BUILD = '2026-12-29.1';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
@@ -6901,6 +7225,599 @@ window.__ART__ = {
     });
   }
 
+  /* ═══════════ 🐹 두더지잡기 (테스트 모드 · 실제 코인·Firebase DB 무손실) ═══════════
+     · 플레이어·난이도·효과음·최고 기록·최근 테스트 기록은 이 기기 브라우저(localStorage 별도 키)에만 저장한다.
+     · state(familyDashboard.v1)와 Firebase에는 절대 쓰지 않는다. */
+  var WH_STORE = 'familyDashboard.whack.v1';
+  var WH_ROUND_MS = 30000;
+  var WH_HIST_MAX = 10;
+  var WH_RUSH_MS = 10000;        // 마지막 10초는 빨라지는 구간
+  var WH_RUSH_SPEED = 0.7;       // 나타나는 간격·보이는 시간을 이 배수로 줄인다
+  var WH_PLAYERS = [
+    { key: 'eunwoo', name: '은우', chip: '👦 은우' },
+    { key: 'dayun', name: '다윤', chip: '👧 다윤' },
+    { key: 'somin', name: '소민', chip: '👨 소민' }
+  ];
+  var WH_DIFF = {
+    easy:   { key: 'easy',   name: '쉬움',   interval: 850, visible: 1500, bonus: 0.08, bomb: 0.10 },
+    normal: { key: 'normal', name: '보통',   interval: 620, visible: 1100, bonus: 0.08, bomb: 0.13 },
+    hard:   { key: 'hard',   name: '어려움', interval: 440, visible: 820,  bonus: 0.08, bomb: 0.16 }
+  };
+  /* 도감에서 쓰는 공개 PokeAPI 그림(POKE_ART·POKE_SPRITE)을 그대로 쓰고, 안 뜨면 이모지로 대신한다 */
+  var WH_REGULARS = [
+    { id: 172, name: '피츄', emoji: '⚡' },
+    { id: 133, name: '이브이', emoji: '🐾' },
+    { id: 4,   name: '파이리', emoji: '🔥' },
+    { id: 252, name: '나무지기', emoji: '🌿' },
+    { id: 175, name: '토게피', emoji: '🥚' },
+    { id: 174, name: '푸푸린', emoji: '🎀' }
+  ];
+  var WH_BONUS = { id: 25, name: '황금 피카츄', emoji: '🌟' };
+  var WH_BOMB = { id: 100, name: '찌리리공 폭탄', emoji: '💣' };
+
+  var whStore = { who: 'eunwoo', difficulty: 'normal', sound: true, best: { eunwoo: 0, dayun: 0, somin: 0 }, history: [] };
+  var whState = 'idle';          // idle | playing | result
+  var whTimeLeft = 30;
+  var whEndAt = 0;
+  var whScore = 0, whCombo = 0, whMaxCombo = 0, whCaught = 0, whBombs = 0;
+  var whTickTimer = null, whSpawnTimer = null;
+  var whRush = false;
+  var whHoles = [];
+  var whAudio = null;
+
+  function whPlayer(key) {
+    for (var i = 0; i < WH_PLAYERS.length; i++) if (WH_PLAYERS[i].key === key) return WH_PLAYERS[i];
+    return null;
+  }
+
+  function whTier(score) {
+    if (score >= 50) return { coin: 3, text: '🎉 +3코인 (테스트)' };
+    if (score >= 35) return { coin: 2, text: '✨ +2코인 (테스트)' };
+    if (score >= 20) return { coin: 1, text: '🪙 +1코인 (테스트)' };
+    return { coin: 0, text: '아쉬워요! 0코인 (목표 20점)' };
+  }
+
+  function whCleanRecord(r) {
+    var d = WH_DIFF[r.difficulty] ? r.difficulty : 'normal';
+    var t = whTier(r.score);
+    return {
+      who: r.who, score: r.score, caught: r.caught, bombs: r.bombs, maxCombo: r.maxCombo,
+      difficulty: d, coins: (typeof r.coins === 'number' && r.coins >= 0) ? Math.min(3, r.coins) : t.coin,
+      at: typeof r.at === 'string' ? r.at.slice(0, 8) : '',
+      date: typeof r.date === 'string' ? r.date.slice(0, 10) : ''
+    };
+  }
+
+  function whValidRecord(r) {
+    if (!r || typeof r !== 'object') return false;
+    if (!whPlayer(r.who)) return false;
+    if (typeof r.score !== 'number' || !isFinite(r.score)) return false;
+    if (typeof r.caught !== 'number' || typeof r.bombs !== 'number' || typeof r.maxCombo !== 'number') return false;
+    return true;
+  }
+
+  function whLoad() {
+    var d = null;
+    try { var raw = localStorage.getItem(WH_STORE); if (raw) d = JSON.parse(raw); } catch (e) { d = null; }
+    var out = { who: 'eunwoo', difficulty: 'normal', sound: true, best: { eunwoo: 0, dayun: 0, somin: 0 }, history: [] };
+    if (!d || typeof d !== 'object') return out;
+    if (typeof d.who === 'string' && whPlayer(d.who)) out.who = d.who;
+    if (typeof d.difficulty === 'string' && WH_DIFF[d.difficulty]) out.difficulty = d.difficulty;
+    if (typeof d.sound === 'boolean') out.sound = d.sound;
+    var best = (d.best && typeof d.best === 'object') ? d.best : {};
+    WH_PLAYERS.forEach(function (p) {
+      var v = parseInt(best[p.key], 10);
+      out.best[p.key] = (isFinite(v) && v > 0) ? Math.min(v, 9999) : 0;
+    });
+    if (Array.isArray(d.history)) {
+      out.history = d.history.filter(whValidRecord).slice(0, WH_HIST_MAX).map(whCleanRecord);
+    }
+    return out;
+  }
+
+  function whSave() {
+    try { localStorage.setItem(WH_STORE, JSON.stringify(whStore)); } catch (e) {}
+  }
+
+  function whBoardHole(idx) {
+    var board = document.getElementById('whackBoard');
+    if (!board) return null;
+    return board.querySelector('.wh-hole[data-wh-hole="' + idx + '"]');
+  }
+
+  function whBeep(kind) {
+    if (!whStore.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!whAudio) whAudio = new AC();
+      if (whAudio.state === 'suspended') { try { whAudio.resume(); } catch (e) {} }
+      var t = whAudio.currentTime;
+      var o = whAudio.createOscillator();
+      var g = whAudio.createGain();
+      o.type = 'sine';
+      var f0 = kind === 'bonus' ? 880 : kind === 'bomb' ? 170 : kind === 'end' ? 520 : kind === 'start' ? 440 : 620;
+      o.frequency.setValueAtTime(f0, t);
+      if (kind === 'bonus') o.frequency.exponentialRampToValueAtTime(1320, t + 0.12);
+      else if (kind === 'bomb') o.frequency.exponentialRampToValueAtTime(90, t + 0.18);
+      else if (kind === 'end') o.frequency.exponentialRampToValueAtTime(780, t + 0.16);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(kind === 'bomb' ? 0.055 : 0.045, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g); g.connect(whAudio.destination);
+      o.start(t); o.stop(t + 0.22);
+    } catch (e) {}
+  }
+
+  function whBuildBoard() {
+    var board = document.getElementById('whackBoard');
+    if (!board) return;
+    clear(board);
+    whHoles = [];
+    for (var i = 0; i < 9; i++) {
+      (function (idx) {
+        var img = h('img', { class: 'wh-pic', alt: '', draggable: 'false' });
+        img.dataset.step = 'art';
+        img.addEventListener('error', function () {
+          var id = img.dataset.pokeId || '';
+          if (img.dataset.step === 'art') { img.dataset.step = 'dot'; img.src = POKE_SPRITE + id + '.png'; return; }
+          if (img.dataset.step === 'dot') {
+            img.dataset.step = 'emoji';
+            img.hidden = true;
+            var fb = img.parentNode ? img.parentNode.querySelector('.wh-fallback') : null;
+            if (fb) fb.hidden = false;
+          }
+        });
+        var fallback = h('span', { class: 'wh-fallback', hidden: 'hidden' });
+        var badge = h('span', { class: 'wh-bomb-badge', hidden: 'hidden', text: '💣' });
+        var mole = h('span', { class: 'wh-mole' }, [img, fallback, badge]);
+        var hole = h('button', {
+          class: 'wh-hole', type: 'button',
+          dataset: { whHole: String(idx) },
+          'aria-label': '두더지 구멍 ' + (idx + 1)
+        }, [
+          h('span', { class: 'wh-hole-art' }),
+          mole,
+          h('span', { class: 'wh-hole-lip' }),
+          h('span', { class: 'wh-pop', 'aria-hidden': 'true' })
+        ]);
+        board.appendChild(hole);
+        whHoles.push({ busy: false, hit: false, type: null, hideTimer: null, clearTimer: null });
+      })(i);
+    }
+  }
+
+  function whRenderCombo() {
+    var badge = document.getElementById('whackComboBadge');
+    if (!badge) return;
+    if (whState === 'playing' && whCombo >= 2) {
+      badge.hidden = false;
+      badge.textContent = '🔥 ' + whCombo + '콤보!';
+      badge.style.animation = 'none';
+      void badge.offsetWidth;
+      badge.style.animation = '';
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  function whPulse(el) {
+    if (!el) return;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+
+  function whRenderHud(pulse) {
+    var time = document.getElementById('whackTime');
+    var score = document.getElementById('whackScore');
+    var combo = document.getElementById('whackCombo');
+    var best = document.getElementById('whackBest');
+    if (time) {
+      time.textContent = Math.max(0, whTimeLeft) + 's';
+      if (time.parentNode) time.parentNode.classList.toggle('time-low', whState === 'playing' && whTimeLeft <= 5);
+    }
+    if (score) { score.textContent = whScore + '점'; if (pulse) whPulse(score); }
+    if (combo) { combo.textContent = String(whCombo); if (pulse) whPulse(combo); }
+    if (best) best.textContent = (whStore.best[whStore.who] || 0) + '점';
+    whRenderCombo();
+  }
+
+  function whRenderBest() {
+    var box = document.getElementById('whackBestStrip');
+    if (!box) return;
+    clear(box);
+    WH_PLAYERS.forEach(function (p) {
+      var b = whStore.best[p.key] || 0;
+      box.appendChild(h('div', {
+        class: 'wh-best-item' + (p.key === whStore.who ? ' on' : ''),
+        dataset: { whBest: p.key }
+      }, [
+        h('span', { text: p.chip }),
+        h('strong', { class: b > 0 ? '' : 'none', text: b > 0 ? (b + '점') : '아직 없음' })
+      ]));
+    });
+  }
+
+  function whRenderHist() {
+    var ul = document.getElementById('whackHist');
+    var cap = document.getElementById('whackHistCap');
+    if (!ul) return;
+    clear(ul);
+    if (cap) cap.textContent = whStore.history.length ? ('최근 ' + whStore.history.length + '개 · 최대 ' + WH_HIST_MAX + '개') : '';
+    if (!whStore.history.length) {
+      ul.appendChild(h('li', { class: 'wh-hist-empty', text: '아직 테스트 기록이 없어요 · 한 판 해 볼까요? 🐹' }));
+      return;
+    }
+    whStore.history.forEach(function (r, i) {
+      var p = whPlayer(r.who) || WH_PLAYERS[0];
+      var d = WH_DIFF[r.difficulty] || WH_DIFF.normal;
+      ul.appendChild(h('li', { dataset: { idx: String(i) } }, [
+        h('span', { class: 'wh-hist-who', text: p.chip }),
+        h('span', { class: 'wh-hist-tx', text: r.score + '점 · ' + d.name + ' · ' + r.maxCombo + '콤보' }),
+        h('span', { class: 'wh-hist-coin', text: r.coins > 0 ? ('+' + r.coins + '코인') : '0코인' }),
+        h('span', { class: 'wh-hist-at', text: r.at })
+      ]));
+    });
+  }
+
+  function whSyncChips() {
+    var players = document.querySelectorAll('#whackPlayers [data-wh-who]');
+    Array.prototype.forEach.call(players, function (b) {
+      var on = b.dataset.whWho === whStore.who;
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var diffs = document.querySelectorAll('#whackDiff [data-wh-diff]');
+    Array.prototype.forEach.call(diffs, function (b) {
+      var on = b.dataset.whDiff === whStore.difficulty;
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var snd = document.getElementById('whackSound');
+    if (snd) {
+      snd.textContent = whStore.sound ? '🔊' : '🔇';
+      snd.setAttribute('aria-pressed', whStore.sound ? 'true' : 'false');
+      snd.setAttribute('aria-label', whStore.sound ? '효과음 끄기' : '효과음 켜기');
+    }
+  }
+
+  function whShowPop(hole, text, cls) {
+    var pop = hole.querySelector('.wh-pop');
+    if (!pop) return;
+    pop.className = 'wh-pop' + (cls ? ' ' + cls : '');
+    pop.textContent = text;
+    void pop.offsetWidth;
+    pop.classList.add('show');
+  }
+
+  function whResetHoles() {
+    for (var i = 0; i < whHoles.length; i++) {
+      var st = whHoles[i];
+      clearTimeout(st.hideTimer); clearTimeout(st.clearTimer);
+      st.hideTimer = null; st.clearTimer = null;
+      st.busy = false; st.hit = false; st.type = null;
+      var hole = whBoardHole(i);
+      if (hole) {
+        hole.classList.remove('up', 'hit', 'bonus', 'bomb');
+        hole.dataset.type = '';
+        var pop = hole.querySelector('.wh-pop');
+        if (pop) pop.className = 'wh-pop';
+      }
+    }
+    var badge = document.getElementById('whackComboBadge');
+    if (badge) badge.hidden = true;
+  }
+
+  function whPickType(cfg) {
+    var r = Math.random();
+    if (r < cfg.bonus) return 'bonus';
+    if (r < cfg.bonus + cfg.bomb) return 'bomb';
+    return 'regular';
+  }
+
+  function whScheduleSpawn() {
+    if (whState !== 'playing') return;
+    clearTimeout(whSpawnTimer);
+    var cfg = WH_DIFF[whStore.difficulty] || WH_DIFF.normal;
+    var delay = Math.round(cfg.interval * (whRush ? WH_RUSH_SPEED : 1));
+    whSpawnTimer = setTimeout(whSpawn, delay);
+  }
+
+  function whSpawn() {
+    if (whState !== 'playing') return;
+    var cfg = WH_DIFF[whStore.difficulty] || WH_DIFF.normal;
+    var type = whPickType(cfg);
+    var free = [];
+    for (var i = 0; i < whHoles.length; i++) if (!whHoles[i].busy) free.push(i);
+    if (free.length) {
+      var idx = free[Math.floor(Math.random() * free.length)];
+      var data;
+      if (type === 'bonus') data = WH_BONUS;
+      else if (type === 'bomb') data = WH_BOMB;
+      else data = WH_REGULARS[Math.floor(Math.random() * WH_REGULARS.length)];
+      whShowMole(idx, type, data, cfg);
+    }
+    whScheduleSpawn();
+  }
+
+  function whShowMole(idx, type, data, cfg) {
+    var hole = whBoardHole(idx);
+    var st = whHoles[idx];
+    if (!hole || !st) return;
+    st.busy = true; st.hit = false; st.type = type;
+    clearTimeout(st.hideTimer); clearTimeout(st.clearTimer);
+    st.hideTimer = null; st.clearTimer = null;
+    hole.classList.remove('hit', 'up', 'bonus', 'bomb');
+    hole.dataset.type = type;
+    hole.dataset.pts = type === 'bonus' ? '3' : type === 'bomb' ? '-3' : '1';
+    hole.dataset.name = data.name;
+    var img = hole.querySelector('.wh-pic');
+    var fb = hole.querySelector('.wh-fallback');
+    var badge = hole.querySelector('.wh-bomb-badge');
+    if (img) {
+      img.hidden = false;
+      img.dataset.step = 'art';
+      img.dataset.pokeId = String(data.id);
+      img.alt = data.name;
+      img.src = POKE_ART + data.id + '.png';
+    }
+    if (fb) { fb.hidden = true; fb.textContent = data.emoji; }
+    if (badge) badge.hidden = type !== 'bomb';
+    if (type === 'bonus') hole.classList.add('bonus');
+    if (type === 'bomb') hole.classList.add('bomb');
+    void hole.offsetWidth;
+    hole.classList.add('up');
+    var visible = Math.round(cfg.visible * (whRush ? WH_RUSH_SPEED : 1));
+    st.hideTimer = setTimeout(function () { whMiss(idx); }, visible);
+  }
+
+  function whMiss(idx) {
+    var st = whHoles[idx];
+    if (!st || !st.busy || st.hit) return;
+    var hole = whBoardHole(idx);
+    st.busy = false; st.type = null;
+    clearTimeout(st.hideTimer); st.hideTimer = null;
+    if (!hole) return;
+    hole.classList.remove('up');
+    clearTimeout(st.clearTimer);
+    st.clearTimer = setTimeout(function () {
+      if (!st.busy && !st.hit) {
+        hole.classList.remove('bonus', 'bomb', 'hit');
+        hole.dataset.type = '';
+      }
+    }, 220);
+  }
+
+  function whHit(idx) {
+    if (whState !== 'playing') return;
+    var st = whHoles[idx];
+    var hole = whBoardHole(idx);
+    if (!st || !hole || !st.busy || st.hit || !hole.classList.contains('up')) return;
+    st.hit = true;
+    clearTimeout(st.hideTimer); st.hideTimer = null;
+    var type = st.type || 'regular';
+    var delta = type === 'bonus' ? 3 : type === 'bomb' ? -3 : 1;
+    if (type === 'bomb') {
+      whScore = Math.max(0, whScore - 3);
+      whCombo = 0;
+      whBombs += 1;
+      whShowPop(hole, '-3', 'bad');
+      whBeep('bomb');
+    } else {
+      whScore += delta;
+      whCaught += 1;
+      whCombo += 1;
+      if (whCombo > whMaxCombo) whMaxCombo = whCombo;
+      whShowPop(hole, '+' + delta, type === 'bonus' ? 'gold' : '');
+      whBeep(type === 'bonus' ? 'bonus' : 'hit');
+    }
+    hole.classList.remove('up');
+    hole.classList.add('hit');
+    whRenderHud(true);
+    clearTimeout(st.clearTimer);
+    st.clearTimer = setTimeout(function () {
+      hole.classList.remove('hit', 'bonus', 'bomb');
+      hole.dataset.type = '';
+      st.hit = false; st.type = null; st.busy = false;
+    }, 240);
+  }
+
+  function whTick() {
+    if (whState !== 'playing') { clearInterval(whTickTimer); whTickTimer = null; return; }
+    var remain = whEndAt - Date.now();
+    if (remain <= 0) { whTimeLeft = 0; whFinish(); return; }
+    whTimeLeft = Math.ceil(remain / 1000);
+    if (!whRush && remain <= WH_RUSH_MS) {
+      whRush = true;
+      var board = document.getElementById('whackBoard');
+      if (board) board.classList.add('rush');
+    }
+    whRenderHud(false);
+  }
+
+  function whStart() {
+    if (whState === 'playing') return;
+    whResetHoles();
+    whState = 'playing';
+    whScore = 0; whCombo = 0; whMaxCombo = 0; whCaught = 0; whBombs = 0;
+    whTimeLeft = Math.ceil(WH_ROUND_MS / 1000);
+    whRush = false;
+    whEndAt = Date.now() + WH_ROUND_MS;
+    var res = document.getElementById('whackResult');
+    if (res) res.hidden = true;
+    var startBtn = document.getElementById('whackStart');
+    var stopBtn = document.getElementById('whackStop');
+    if (startBtn) startBtn.hidden = true;
+    if (stopBtn) stopBtn.hidden = false;
+    var board = document.getElementById('whackBoard');
+    if (board) board.classList.remove('rush');
+    whRenderHud(false);
+    clearInterval(whTickTimer);
+    whTickTimer = setInterval(whTick, 100);
+    clearTimeout(whSpawnTimer);
+    whSpawnTimer = setTimeout(whSpawn, 400);
+    whBeep('start');
+  }
+
+  function whStop(silent) {
+    if (whState !== 'playing') return false;
+    whState = 'idle';
+    clearInterval(whTickTimer); whTickTimer = null;
+    clearTimeout(whSpawnTimer); whSpawnTimer = null;
+    whRush = false;
+    var board = document.getElementById('whackBoard');
+    if (board) board.classList.remove('rush');
+    whResetHoles();
+    whScore = 0; whCombo = 0; whMaxCombo = 0; whCaught = 0; whBombs = 0;
+    whTimeLeft = Math.ceil(WH_ROUND_MS / 1000);
+    var res = document.getElementById('whackResult'); if (res) res.hidden = true;
+    var startBtn = document.getElementById('whackStart'); if (startBtn) startBtn.hidden = false;
+    var stopBtn = document.getElementById('whackStop'); if (stopBtn) stopBtn.hidden = true;
+    whRenderHud(false);
+    if (!silent) whRenderBest();
+    return true;
+  }
+
+  function whRenderResult(tier) {
+    var res = document.getElementById('whackResult');
+    if (!res) return;
+    var a = document.getElementById('whackResScore'); if (a) a.textContent = whScore + '점';
+    var b = document.getElementById('whackResCaught'); if (b) b.textContent = whCaught + '마리';
+    var c = document.getElementById('whackResBombs'); if (c) c.textContent = whBombs + '번';
+    var d = document.getElementById('whackResMaxCombo'); if (d) d.textContent = String(whMaxCombo);
+    var coin = document.getElementById('whackResCoin');
+    if (coin) {
+      coin.textContent = tier.text;
+      coin.dataset.coin = String(tier.coin);
+      coin.className = 'wh-result-coin' + (tier.coin === 0 ? ' zero' : '');
+    }
+    res.hidden = false;
+    res.dataset.score = String(whScore);
+    res.dataset.coins = String(tier.coin);
+    res.style.animation = 'none';
+    void res.offsetWidth;
+    res.style.animation = '';
+  }
+
+  function whFinish() {
+    if (whState !== 'playing') return;
+    whState = 'result';
+    clearInterval(whTickTimer); whTickTimer = null;
+    clearTimeout(whSpawnTimer); whSpawnTimer = null;
+    whTimeLeft = 0;
+    whRush = false;
+    var board = document.getElementById('whackBoard');
+    if (board) board.classList.remove('rush');
+    whResetHoles();
+    var tier = whTier(whScore);
+    var now = new Date();
+    var rec = {
+      who: whStore.who, score: whScore, caught: whCaught, bombs: whBombs, maxCombo: whMaxCombo,
+      difficulty: whStore.difficulty, coins: tier.coin,
+      at: pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
+      date: todayKey()
+    };
+    whStore.history.unshift(rec);
+    if (whStore.history.length > WH_HIST_MAX) whStore.history.length = WH_HIST_MAX;
+    if (whScore > (whStore.best[whStore.who] || 0)) whStore.best[whStore.who] = whScore;
+    whSave();
+    var startBtn = document.getElementById('whackStart'); if (startBtn) startBtn.hidden = true;
+    var stopBtn = document.getElementById('whackStop'); if (stopBtn) stopBtn.hidden = true;
+    whRenderResult(tier);
+    whRenderHud(false);
+    whRenderBest();
+    whRenderHist();
+    whBeep('end');
+  }
+
+  function whClearHist() {
+    if (!whStore.history.length) { toast('지울 테스트 기록이 없어요'); return; }
+    whStore.history = [];
+    whSave();
+    whRenderHist();
+    toast('테스트 기록을 지웠어요 🧹');
+  }
+
+  function whSelectWho(key) {
+    if (!whPlayer(key)) return;
+    if (whState === 'playing') { toast('게임 중에는 바꿀 수 없어요'); whSyncChips(); return; }
+    whStore.who = key;
+    whSave();
+    whSyncChips();
+    whRenderBest();
+    whRenderHud(false);
+  }
+
+  function whSelectDiff(key) {
+    if (!WH_DIFF[key]) return;
+    if (whState === 'playing') { toast('게임 중에는 바꿀 수 없어요'); whSyncChips(); return; }
+    whStore.difficulty = key;
+    whSave();
+    whSyncChips();
+  }
+
+  function initWhack() {
+    var card = document.getElementById('whackCard');
+    if (!card) return;
+    whStore = whLoad();
+    whBuildBoard();
+    whSyncChips();
+    whRenderBest();
+    whRenderHist();
+    whTimeLeft = Math.ceil(WH_ROUND_MS / 1000);
+    whRenderHud(false);
+
+    var board = document.getElementById('whackBoard');
+    if (board) {
+      board.addEventListener('pointerdown', function (ev) {
+        var hole = ev.target.closest ? ev.target.closest('.wh-hole') : null;
+        if (!hole) return;
+        ev.preventDefault();
+        whHit(parseInt(hole.dataset.whHole, 10));
+      });
+      board.addEventListener('click', function (ev) {
+        /* 키보드(Enter/Space)로 누른 버튼 클릭만 처리 — 포인터는 pointerdown에서 이미 처리 */
+        if (ev.detail !== 0) return;
+        var hole = ev.target.closest ? ev.target.closest('.wh-hole') : null;
+        if (!hole) return;
+        whHit(parseInt(hole.dataset.whHole, 10));
+      });
+    }
+
+    var playersBox = document.getElementById('whackPlayers');
+    if (playersBox) playersBox.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-wh-who]') : null;
+      if (b) whSelectWho(b.dataset.whWho);
+    });
+
+    var diffBox = document.getElementById('whackDiff');
+    if (diffBox) diffBox.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-wh-diff]') : null;
+      if (b) whSelectDiff(b.dataset.whDiff);
+    });
+
+    var snd = document.getElementById('whackSound');
+    if (snd) snd.addEventListener('click', function () {
+      whStore.sound = !whStore.sound;
+      whSave();
+      whSyncChips();
+      if (whStore.sound) whBeep('hit');
+      toast(whStore.sound ? '효과음 켜짐 🔊' : '효과음 꺼짐 🔇');
+    });
+
+    var startBtn = document.getElementById('whackStart');
+    if (startBtn) startBtn.addEventListener('click', whStart);
+    var stopBtn = document.getElementById('whackStop');
+    if (stopBtn) stopBtn.addEventListener('click', function () {
+      if (whStop(false)) toast('게임을 그만뒀어요');
+    });
+    var againBtn = document.getElementById('whackAgain');
+    if (againBtn) againBtn.addEventListener('click', whStart);
+    var clearBtn = document.getElementById('whackClear');
+    if (clearBtn) clearBtn.addEventListener('click', whClearHist);
+  }
+
   /* ═══════════ 분류 폴더 (상단 탭) ═══════════ */
   var FOLDERS = [
     { key: 'all', icon: '📋', label: '전체', ids: null },
@@ -6908,6 +7825,7 @@ window.__ART__ = {
     { key: 'shop', icon: '🎁', label: '코인상점', ids: ['shopCard'] },
     { key: 'coinhistory', icon: '🧾', label: '코인내역', ids: ['coinHistoryCard'] },
     { key: 'roulette', icon: '🎡', label: '코인룰렛', ids: ['rouletteCard'] },
+    { key: 'whack', icon: '🐹', label: '두더지잡기', ids: ['whackCard'] },
     { key: 'dex', icon: '📖', label: '포켓몬 도감', ids: ['dexCard'] },
     { key: 'care', icon: '🦎', label: '도마뱀·수업', ids: ['geoCard', 'classCard'] },
     { key: 'memo', icon: '📝', label: '메모·톡', ids: ['listCard', 'chatCard'] }
@@ -6946,6 +7864,8 @@ window.__ART__ = {
     for (var i = 0; i < FOLDERS.length; i++) if (FOLDERS[i].key === key) target = FOLDERS[i];
     if (!target) target = FOLDERS[0];
     folderNow = target.key;
+    /* 🐹 두더지잡기 탭을 떠나면 진행 중인 판을 안전하게 멈춘다 (타이머 누수 방지) */
+    if (target.key !== 'whack' && whState === 'playing') whStop(true);
 
     var show = {};
     if (target.ids) target.ids.forEach(function (id) { show[id] = true; });
@@ -6980,6 +7900,7 @@ window.__ART__ = {
     bindSyncUI();
     renderAll();
     initRoulette();
+    initWhack();
     renderSyncBadge();
     if (!storageOK) toast('브라우저 저장소를 쓸 수 없어 기록이 유지되지 않을 수 있어요');
     bootSync();
