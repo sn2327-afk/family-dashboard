@@ -1810,6 +1810,49 @@
     font-size:12px;font-weight:800;color:#2C8069;letter-spacing:-.3px;line-height:1.35;
     word-break:keep-all;overflow-wrap:anywhere;
   }
+  .wh-rules{
+    margin:10px 0 0;padding:11px 11px 11px;border-radius:18px;
+    background:linear-gradient(155deg,#FFF6E3 0%,#F5F0FF 52%,#EAF7FF 100%);
+    border:2.5px solid #E6D8F6;
+    box-shadow:0 3px 0 rgba(213,194,237,.45), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .wh-rules-title{
+    margin:0 0 7px;display:flex;align-items:center;gap:5px;
+    font-family:var(--hand);font-weight:400;font-size:16.5px;color:#7755A6;letter-spacing:-.2px;line-height:1.2;
+  }
+  .wh-rules-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+  .wh-rules-list li{
+    display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;min-width:0;
+    padding:7px 9px;border-radius:13px;background:rgba(255,255,255,.8);border:1.5px solid #EFE3FA;
+    font-size:12px;font-weight:800;color:#6B5445;line-height:1.45;letter-spacing:-.2px;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wh-rules-ic{flex:0 0 auto;font-size:14px;line-height:1.35;}
+  .wh-rules-k{flex:0 0 auto;color:#8A65B8;font-weight:900;white-space:nowrap;}
+  .wh-rules-v{flex:1 1 130px;min-width:0;color:#6B5445;text-align:left;}
+  .wh-rules-list li[data-wh-rule="coin"] .wh-rules-v{flex:1 1 100%;}
+  .wh-tier-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0;}
+  .wh-tier-name{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:54px;
+    padding:1px 7px;border-radius:999px;font-size:11px;font-weight:900;line-height:1.55;white-space:nowrap;
+    background:#EFE9FB;border:1.5px solid #DCCFF5;color:#7755A6;
+  }
+  .wh-tier-name.hard{background:#FFE9DF;border-color:#F6C6AD;color:#A24E22;}
+  .wh-tier-name.easy{background:#EAF4FE;border-color:#BFDDF5;color:#2B6B9B;}
+  .wh-rules-v strong{font-weight:900;color:#C4652B;}
+  .wh-rules-v strong.minus{color:#D9534F;}
+  .wh-rules-v em{font-style:normal;font-weight:800;color:#95877E;}
+  .wh-pill{
+    display:inline-flex;align-items:center;margin:1px 2px 1px 0;padding:1px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:900;line-height:1.5;white-space:nowrap;
+    border:1.5px solid #F0CE8C;background:#FFF1D0;color:#9A6416;
+  }
+  .wh-pill.two{border-color:#F4B978;background:#FFE4C2;color:#9A4D12;}
+  .wh-pill.five{border-color:#EE9A45;background:#FFD3A0;color:#7E3406;}
+  .wh-rules-prac{
+    display:inline-block;margin:1px 0;padding:1px 7px;border-radius:999px;white-space:nowrap;
+    font-size:11px;font-weight:800;line-height:1.55;color:#2B6B9B;background:#EAF4FE;border:1.5px solid #BFDDF5;
+  }
   .wh-setup{display:grid;gap:8px;margin-top:10px;}
   .wh-rule-note{
     display:flex;align-items:center;justify-content:center;gap:4px;
@@ -1819,6 +1862,7 @@
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .wh-rule-note.practice{background:#EAF4FE;border-color:#BFDDF5;color:#2B6B9B;}
+  .wh-rule-note.hard{background:#FFF0E8;border-color:#F8C9AE;color:#A04A1F;}
   .wh-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
   .wh-label{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#A1908A;letter-spacing:-.2px;}
   .wh-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0;}
@@ -2041,6 +2085,9 @@
   .wh-clear:active{transform:translateY(1px);}
   @media (max-width:359px){
     .wh-badge{font-size:11px;padding:8px 8px;}
+    .wh-pill{font-size:10.5px;padding:1px 6px;}
+    .wh-tier-name{min-width:48px;font-size:10.5px;padding:1px 5px;}
+    .wh-rules-prac{font-size:10.5px;}
     .wh-stat-k{font-size:9px;}
     .wh-stat strong{font-size:17px;}
     .wh-board{gap:6px;padding:8px;}
@@ -2253,6 +2300,31 @@
 
     <div class="wh-badge" id="whackTestBadge">🧪 테스트 모드 · 잡아도 실제 코인은 안 바뀌어요</div>
 
+    <div class="wh-rules" id="whackRules" role="group" aria-label="게임 룰">
+      <h3 class="wh-rules-title">📖 게임 룰!</h3>
+      <ul class="wh-rules-list">
+        <li data-wh-rule="time">
+          <span class="wh-rules-ic" aria-hidden="true">⏱️</span>
+          <span class="wh-rules-k">제한 시간</span>
+          <span class="wh-rules-v"><strong>20초</strong> <em>(마지막 7초는 속도 UP! 🔥)</em></span>
+        </li>
+        <li data-wh-rule="score">
+          <span class="wh-rules-ic" aria-hidden="true">🎯</span>
+          <span class="wh-rules-k">점수</span>
+          <span class="wh-rules-v">일반 포켓몬 <strong>+1점</strong> · 황금 피카츄 <strong>+3점</strong> · 찌리리공 폭탄 <strong class="minus">-3점</strong> <em>(콤보 초기화)</em></span>
+        </li>
+        <li data-wh-rule="coin">
+          <span class="wh-rules-ic" aria-hidden="true">🪙</span>
+          <span class="wh-rules-k">코인 기준</span>
+          <span class="wh-rules-v">
+            <span class="wh-tier-row"><span class="wh-tier-name">보통</span><span class="wh-pill">40점 이상 +1코인</span><span class="wh-pill two">60점 이상 +2코인</span></span>
+            <span class="wh-tier-row"><span class="wh-tier-name hard">어려움</span><span class="wh-pill two">40점 이상 +2코인</span><span class="wh-pill five">60점 이상 +5코인</span></span>
+            <span class="wh-tier-row"><span class="wh-tier-name easy">쉬움(연습)</span><span class="wh-rules-prac">코인 없음</span></span>
+          </span>
+        </li>
+      </ul>
+    </div>
+
     <div class="wh-setup">
       <div class="wh-row">
         <span class="wh-label">누가 하나요?</span>
@@ -2273,7 +2345,7 @@
       </div>
     </div>
 
-    <div class="wh-rule-note" id="whackRuleNote">🪙 25점 이상 +1코인 (테스트) · 25점 미만 0코인 (목표 25점)</div>
+    <div class="wh-rule-note" id="whackRuleNote">🪙 보통: 40점 이상 +1코인 · 60점 이상 +2코인 (테스트)</div>
 
     <div class="wh-hud" id="whackHud">
       <div class="wh-stat"><span class="wh-stat-k">⏱ 남은 시간</span><strong id="whackTime">20s</strong></div>
@@ -2300,7 +2372,7 @@
         <div><span>폭탄 터치</span><strong id="whackResBombs">0번</strong></div>
         <div><span>최대 콤보</span><strong id="whackResMaxCombo">0</strong></div>
       </div>
-      <div class="wh-result-coin" id="whackResCoin">아쉬워요! 0코인 (목표 25점)</div>
+      <div class="wh-result-coin" id="whackResCoin">아쉬워요! 0코인 (목표 40점)</div>
       <span class="wh-result-sub">테스트 모드라 실제 코인은 그대로예요</span>
       <button class="wh-again-btn" id="whackAgain" type="button">🔁 한 판 더!</button>
     </div>
@@ -6333,7 +6405,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-29.2';
+  var BUILD = '2026-12-29.3';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
@@ -7244,7 +7316,12 @@ window.__ART__ = {
   var WH_ROUND_MS = 20000;
   var WH_HIST_MAX = 10;
   var WH_RUSH_MS = 7000;         // 마지막 7초는 빨라지는 구간
-  var WH_COIN_GOAL = 25;         // 보통·어려움: 25점 이상 +1코인 (테스트)
+  var WH_COIN_GOAL = 40;         // 보통·어려움 공통: 40점 이상부터 코인 (테스트)
+  var WH_COIN_GOAL2 = 60;        // 보통·어려움 공통: 60점 이상부터 상위 코인 (테스트)
+  var WH_TIERS = {               // 난이도별 테스트 코인: 보통 40↑+1·60↑+2 / 어려움 40↑+2·60↑+5
+    normal: { one: 1, two: 2 },
+    hard:   { one: 2, two: 5 }
+  };
   var WH_RUSH_SPEED = 0.7;       // 나타나는 간격·보이는 시간을 이 배수로 줄인다
   var WH_PLAYERS = [
     { key: 'eunwoo', name: '은우', chip: '👦 은우' },
@@ -7285,11 +7362,13 @@ window.__ART__ = {
 
   function whIsPractice(difficulty) { return difficulty === 'easy'; }
 
-  /* 쉬움 = 연습 모드(항상 0코인) · 보통/어려움 = 25점 이상 +1코인 (테스트) */
+  /* 쉬움 = 연습 모드(항상 0코인) · 보통 = 40점↑ +1 / 60점↑ +2 · 어려움 = 40점↑ +2 / 60점↑ +5 (테스트) */
   function whTier(score, difficulty) {
     if (whIsPractice(difficulty)) return { coin: 0, text: '🎈 연습 모드 완료! (코인 적립 없음)', practice: true };
-    if (score >= WH_COIN_GOAL) return { coin: 1, text: '🪙 +1코인 (테스트)', practice: false };
-    return { coin: 0, text: '아쉬워요! 0코인 (목표 25점)', practice: false };
+    var cfg = WH_TIERS[difficulty] || WH_TIERS.normal;
+    if (score >= WH_COIN_GOAL2) return { coin: cfg.two, text: '🪙 +' + cfg.two + '코인 (테스트)', practice: false };
+    if (score >= WH_COIN_GOAL) return { coin: cfg.one, text: '🪙 +' + cfg.one + '코인 (테스트)', practice: false };
+    return { coin: 0, text: '아쉬워요! 0코인 (목표 40점)', practice: false };
   }
 
   function whCleanRecord(r) {
@@ -7481,10 +7560,13 @@ window.__ART__ = {
     var note = document.getElementById('whackRuleNote');
     if (!note) return;
     var practice = whIsPractice(whStore.difficulty);
-    note.className = 'wh-rule-note' + (practice ? ' practice' : '');
+    var hard = whStore.difficulty === 'hard';
+    note.className = 'wh-rule-note' + (practice ? ' practice' : (hard ? ' hard' : ''));
     note.textContent = practice
       ? '🎈 연습 모드 · 코인 적립 없음'
-      : '🪙 25점 이상 +1코인 (테스트) · 25점 미만 0코인 (목표 25점)';
+      : (hard
+          ? '🔥 어려움: 40점 이상 +2코인 · 60점 이상 +5코인 (테스트)'
+          : '🪙 보통: 40점 이상 +1코인 · 60점 이상 +2코인 (테스트)');
   }
 
   function whSyncChips() {
