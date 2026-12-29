@@ -1811,6 +1811,14 @@
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .wh-setup{display:grid;gap:8px;margin-top:10px;}
+  .wh-rule-note{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    margin:10px 0 0;padding:7px 10px;border-radius:13px;text-align:center;
+    background:#FFF7E8;border:2px solid #FBE3BD;
+    font-size:11.5px;font-weight:800;color:#A46B24;letter-spacing:-.2px;line-height:1.4;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wh-rule-note.practice{background:#EAF4FE;border-color:#BFDDF5;color:#2B6B9B;}
   .wh-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
   .wh-label{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#A1908A;letter-spacing:-.2px;}
   .wh-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0;}
@@ -1988,6 +1996,7 @@
     word-break:keep-all;overflow-wrap:anywhere;max-width:100%;
   }
   .wh-result-coin.zero{background:#F3EEEA;color:#9A8B80;}
+  .wh-result-coin.practice{background:#EAF4FE;color:#2B6B9B;}
   .wh-result-sub{display:block;margin-top:5px;font-size:10.5px;font-weight:700;color:#A1908A;letter-spacing:-.2px;}
   .wh-again-btn{
     width:100%;min-height:50px;margin-top:11px;padding:10px 14px;border:none;border-radius:16px;
@@ -2022,6 +2031,7 @@
   .wh-hist-who{flex:0 0 auto;font-size:11px;color:#9A7F6A;white-space:nowrap;}
   .wh-hist-tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B5445;}
   .wh-hist-coin{flex:0 0 auto;font-size:11px;font-weight:800;color:#B4803C;white-space:nowrap;}
+  .wh-hist li[data-practice="1"] .wh-hist-coin{color:#2B6B9B;}
   .wh-hist-at{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#B3A192;white-space:nowrap;}
   .wh-clear{
     display:block;margin:9px auto 0;min-height:40px;padding:8px 14px;border-radius:13px;
@@ -2237,7 +2247,7 @@
       <span class="ic" style="background:var(--mint-bg)">🐹</span>
       <div>
         <h2>두더지잡기</h2>
-        <p>30초 안에 귀여운 포켓몬을 콕콕! 폭탄은 피해요</p>
+        <p>20초 안에 귀여운 포켓몬을 콕콕! 폭탄은 피해요</p>
       </div>
     </div>
 
@@ -2255,7 +2265,7 @@
       <div class="wh-row">
         <span class="wh-label">난이도</span>
         <div class="wh-chips" id="whackDiff" role="group" aria-label="난이도 선택">
-          <button class="wh-chip" type="button" data-wh-diff="easy" aria-pressed="false">쉬움</button>
+          <button class="wh-chip" type="button" data-wh-diff="easy" aria-pressed="false">쉬움(연습)</button>
           <button class="wh-chip on" type="button" data-wh-diff="normal" aria-pressed="true">보통</button>
           <button class="wh-chip" type="button" data-wh-diff="hard" aria-pressed="false">어려움</button>
         </div>
@@ -2263,8 +2273,10 @@
       </div>
     </div>
 
+    <div class="wh-rule-note" id="whackRuleNote">🪙 25점 이상 +1코인 (테스트) · 25점 미만 0코인 (목표 25점)</div>
+
     <div class="wh-hud" id="whackHud">
-      <div class="wh-stat"><span class="wh-stat-k">⏱ 남은 시간</span><strong id="whackTime">30s</strong></div>
+      <div class="wh-stat"><span class="wh-stat-k">⏱ 남은 시간</span><strong id="whackTime">20s</strong></div>
       <div class="wh-stat"><span class="wh-stat-k">⭐ 점수</span><strong id="whackScore">0점</strong></div>
       <div class="wh-stat"><span class="wh-stat-k">🔥 콤보</span><strong id="whackCombo">0</strong></div>
       <div class="wh-stat"><span class="wh-stat-k">🏆 최고 기록</span><strong id="whackBest">0점</strong></div>
@@ -2288,7 +2300,7 @@
         <div><span>폭탄 터치</span><strong id="whackResBombs">0번</strong></div>
         <div><span>최대 콤보</span><strong id="whackResMaxCombo">0</strong></div>
       </div>
-      <div class="wh-result-coin" id="whackResCoin">아쉬워요! 0코인 (목표 20점)</div>
+      <div class="wh-result-coin" id="whackResCoin">아쉬워요! 0코인 (목표 25점)</div>
       <span class="wh-result-sub">테스트 모드라 실제 코인은 그대로예요</span>
       <button class="wh-again-btn" id="whackAgain" type="button">🔁 한 판 더!</button>
     </div>
@@ -6321,7 +6333,7 @@ window.__ART__ = {
   }
 
   /* ═══════════ 새 버전 확인 (GitHub Pages 10분 캐시 우회) ═══════════ */
-  var BUILD = '2026-12-29.1';
+  var BUILD = '2026-12-29.2';
   var versionTimer = null;
   var lastVersionCheck = 0;
 
@@ -7229,9 +7241,10 @@ window.__ART__ = {
      · 플레이어·난이도·효과음·최고 기록·최근 테스트 기록은 이 기기 브라우저(localStorage 별도 키)에만 저장한다.
      · state(familyDashboard.v1)와 Firebase에는 절대 쓰지 않는다. */
   var WH_STORE = 'familyDashboard.whack.v1';
-  var WH_ROUND_MS = 30000;
+  var WH_ROUND_MS = 20000;
   var WH_HIST_MAX = 10;
-  var WH_RUSH_MS = 10000;        // 마지막 10초는 빨라지는 구간
+  var WH_RUSH_MS = 7000;         // 마지막 7초는 빨라지는 구간
+  var WH_COIN_GOAL = 25;         // 보통·어려움: 25점 이상 +1코인 (테스트)
   var WH_RUSH_SPEED = 0.7;       // 나타나는 간격·보이는 시간을 이 배수로 줄인다
   var WH_PLAYERS = [
     { key: 'eunwoo', name: '은우', chip: '👦 은우' },
@@ -7257,7 +7270,7 @@ window.__ART__ = {
 
   var whStore = { who: 'eunwoo', difficulty: 'normal', sound: true, best: { eunwoo: 0, dayun: 0, somin: 0 }, history: [] };
   var whState = 'idle';          // idle | playing | result
-  var whTimeLeft = 30;
+  var whTimeLeft = 20;
   var whEndAt = 0;
   var whScore = 0, whCombo = 0, whMaxCombo = 0, whCaught = 0, whBombs = 0;
   var whTickTimer = null, whSpawnTimer = null;
@@ -7270,19 +7283,21 @@ window.__ART__ = {
     return null;
   }
 
-  function whTier(score) {
-    if (score >= 50) return { coin: 3, text: '🎉 +3코인 (테스트)' };
-    if (score >= 35) return { coin: 2, text: '✨ +2코인 (테스트)' };
-    if (score >= 20) return { coin: 1, text: '🪙 +1코인 (테스트)' };
-    return { coin: 0, text: '아쉬워요! 0코인 (목표 20점)' };
+  function whIsPractice(difficulty) { return difficulty === 'easy'; }
+
+  /* 쉬움 = 연습 모드(항상 0코인) · 보통/어려움 = 25점 이상 +1코인 (테스트) */
+  function whTier(score, difficulty) {
+    if (whIsPractice(difficulty)) return { coin: 0, text: '🎈 연습 모드 완료! (코인 적립 없음)', practice: true };
+    if (score >= WH_COIN_GOAL) return { coin: 1, text: '🪙 +1코인 (테스트)', practice: false };
+    return { coin: 0, text: '아쉬워요! 0코인 (목표 25점)', practice: false };
   }
 
   function whCleanRecord(r) {
     var d = WH_DIFF[r.difficulty] ? r.difficulty : 'normal';
-    var t = whTier(r.score);
+    var t = whTier(r.score, d);
     return {
       who: r.who, score: r.score, caught: r.caught, bombs: r.bombs, maxCombo: r.maxCombo,
-      difficulty: d, coins: (typeof r.coins === 'number' && r.coins >= 0) ? Math.min(3, r.coins) : t.coin,
+      difficulty: d, coins: t.coin, practice: whIsPractice(d),
       at: typeof r.at === 'string' ? r.at.slice(0, 8) : '',
       date: typeof r.date === 'string' ? r.date.slice(0, 10) : ''
     };
@@ -7452,13 +7467,24 @@ window.__ART__ = {
     whStore.history.forEach(function (r, i) {
       var p = whPlayer(r.who) || WH_PLAYERS[0];
       var d = WH_DIFF[r.difficulty] || WH_DIFF.normal;
-      ul.appendChild(h('li', { dataset: { idx: String(i) } }, [
+      var practice = whIsPractice(r.difficulty);
+      ul.appendChild(h('li', { dataset: { idx: String(i), practice: practice ? '1' : '0' } }, [
         h('span', { class: 'wh-hist-who', text: p.chip }),
-        h('span', { class: 'wh-hist-tx', text: r.score + '점 · ' + d.name + ' · ' + r.maxCombo + '콤보' }),
-        h('span', { class: 'wh-hist-coin', text: r.coins > 0 ? ('+' + r.coins + '코인') : '0코인' }),
+        h('span', { class: 'wh-hist-tx', text: r.score + '점 · ' + (practice ? '연습' : d.name) + ' · ' + r.maxCombo + '콤보' }),
+        h('span', { class: 'wh-hist-coin', text: practice ? '연습 0코인' : (r.coins > 0 ? ('+' + r.coins + '코인') : '0코인') }),
         h('span', { class: 'wh-hist-at', text: r.at })
       ]));
     });
+  }
+
+  function whRenderRule() {
+    var note = document.getElementById('whackRuleNote');
+    if (!note) return;
+    var practice = whIsPractice(whStore.difficulty);
+    note.className = 'wh-rule-note' + (practice ? ' practice' : '');
+    note.textContent = practice
+      ? '🎈 연습 모드 · 코인 적립 없음'
+      : '🪙 25점 이상 +1코인 (테스트) · 25점 미만 0코인 (목표 25점)';
   }
 
   function whSyncChips() {
@@ -7690,11 +7716,12 @@ window.__ART__ = {
     if (coin) {
       coin.textContent = tier.text;
       coin.dataset.coin = String(tier.coin);
-      coin.className = 'wh-result-coin' + (tier.coin === 0 ? ' zero' : '');
+      coin.className = 'wh-result-coin' + (tier.coin === 0 ? ' zero' : '') + (tier.practice ? ' practice' : '');
     }
     res.hidden = false;
     res.dataset.score = String(whScore);
     res.dataset.coins = String(tier.coin);
+    res.dataset.practice = tier.practice ? '1' : '0';
     res.style.animation = 'none';
     void res.offsetWidth;
     res.style.animation = '';
@@ -7710,11 +7737,11 @@ window.__ART__ = {
     var board = document.getElementById('whackBoard');
     if (board) board.classList.remove('rush');
     whResetHoles();
-    var tier = whTier(whScore);
+    var tier = whTier(whScore, whStore.difficulty);
     var now = new Date();
     var rec = {
       who: whStore.who, score: whScore, caught: whCaught, bombs: whBombs, maxCombo: whMaxCombo,
-      difficulty: whStore.difficulty, coins: tier.coin,
+      difficulty: whStore.difficulty, coins: tier.coin, practice: tier.practice,
       at: pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
       date: todayKey()
     };
@@ -7755,6 +7782,7 @@ window.__ART__ = {
     whStore.difficulty = key;
     whSave();
     whSyncChips();
+    whRenderRule();
   }
 
   function initWhack() {
@@ -7763,6 +7791,7 @@ window.__ART__ = {
     whStore = whLoad();
     whBuildBoard();
     whSyncChips();
+    whRenderRule();
     whRenderBest();
     whRenderHist();
     whTimeLeft = Math.ceil(WH_ROUND_MS / 1000);
